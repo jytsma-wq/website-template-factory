@@ -19,3 +19,11 @@ export {
   isHotelBoutiqueSlug,
   type HotelBoutiqueTemplateProps
 } from "./hotel-02-boutique/preview";
+
+export {
+  HotelResortTemplate,
+  getHotelResortSeo,
+  hotelResortTemplateConfig,
+  isHotelResortSlug,
+  type HotelResortTemplateProps
+} from "./hotel-03-resort/preview";

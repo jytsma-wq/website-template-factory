@@ -11,6 +11,7 @@ import {
   barPubPageSlugs,
   barRooftopContent,
   barRooftopPageSlugs,
+  appendTemplateNavigationLinks,
   createBeautySalonPath,
   createBarCocktailPath,
   createBarPubPath,
@@ -20,9 +21,12 @@ import {
   createBeautySpaPath,
   createDentistCosmeticPath,
   createDentistClinicalPath,
+  createDentistFamilyPath,
   createHotelBoutiquePath,
   createHotelLuxuryPath,
+  createHotelResortPath,
   createRestaurantBistroPath,
+  createRestaurantFastCasualPath,
   createRestaurantFineDiningPath,
   createShopFashionPath,
   createShopLifestylePath,
@@ -30,7 +34,10 @@ import {
   dentistCosmeticPageSlugs,
   dentistClinicalContent,
   dentistClinicalPageSlugs,
+  dentistFamilyContent,
+  dentistFamilyPageSlugs,
   getRestaurantBistroPage,
+  getRestaurantFastCasualPage,
   getBarCocktailPage,
   getBarPubPage,
   getBarRooftopPage,
@@ -38,8 +45,10 @@ import {
   getBeautySpaPage,
   getDentistCosmeticPage,
   getDentistClinicalPage,
+  getDentistFamilyPage,
   getHotelBoutiquePage,
   getHotelLuxuryPage,
+  getHotelResortPage,
   getShopFashionPage,
   getShopLifestylePage,
   getRestaurantFineDiningNavigation,
@@ -49,8 +58,12 @@ import {
   getTemplateById,
   hotelLuxuryContent,
   hotelLuxuryPageSlugs,
+  hotelResortContent,
+  hotelResortPageSlugs,
   restaurantBistroContent,
   restaurantBistroPageSlugs,
+  restaurantFastCasualContent,
+  restaurantFastCasualPageSlugs,
   restaurantFineDiningContent,
   restaurantFineDiningPageSlugs,
   resolveTemplatePage,
@@ -103,7 +116,7 @@ describe("template registry", () => {
     }
   });
 
-  it("marks the pilot, Batch 1, Batch 2, Batch 3 and Batch 4 templates as complete", () => {
+  it("marks the pilot, Batch 1, Batch 2, Batch 3, Batch 4 and Batch 5 templates as complete", () => {
     const completedTemplates = templateRegistry
       .filter((template) => template.status === "complete")
       .map((template) => template.id);
@@ -111,12 +124,15 @@ describe("template registry", () => {
     expect(completedTemplates).toEqual([
       "hotel-01-luxury",
       "hotel-02-boutique",
+      "hotel-03-resort",
       "dentist-01-clinical",
       "dentist-02-premium-cosmetic",
+      "dentist-03-family",
       "beauty-01-salon",
       "beauty-02-spa",
       "restaurant-01-fine-dining",
       "restaurant-02-bistro",
+      "restaurant-03-fast-casual",
       "bar-01-cocktail",
       "bar-02-pub",
       "bar-03-rooftop",
@@ -136,6 +152,47 @@ describe("template registry", () => {
       "FAQ",
       "404"
     ]);
+  });
+});
+
+describe("batch five content", () => {
+  it("contains required resort, family dentist and fast-casual page slugs with conversion forms", () => {
+    expect(hotelResortPageSlugs).toContain("rooms/villa-garden-suite");
+    expect(dentistFamilyPageSlugs).toContain("services/child-checkup");
+    expect(restaurantFastCasualPageSlugs).toContain("menu/grain-bowl");
+
+    expect(hotelResortContent.booking.fields.map((field) => field.name)).toContain("stayFocus");
+    expect(dentistFamilyContent.appointment.fields.map((field) => field.name)).toContain(
+      "visitType"
+    );
+    expect(restaurantFastCasualContent.order.fields.map((field) => field.name)).toContain(
+      "location"
+    );
+
+    expect(dentistFamilyContent.hero.safetyNote).toContain("clinician");
+    expect(restaurantFastCasualContent.hero.orderNote).toContain("future ordering integration");
+  });
+
+  it("derives Batch 5 paths and metadata from caller-provided base paths", () => {
+    expect(createHotelResortPath("/resort", "rooms/villa-garden-suite")).toBe(
+      "/resort/rooms/villa-garden-suite"
+    );
+    expect(createDentistFamilyPath("/family-dental", "first-visit")).toBe(
+      "/family-dental/first-visit"
+    );
+    expect(createRestaurantFastCasualPath("/counter", "menu/grain-bowl")).toBe(
+      "/counter/menu/grain-bowl"
+    );
+
+    expect(getHotelResortPage("booking", "/resort").seo).toEqual(
+      expect.objectContaining({ canonicalPath: "/resort/booking", locale: "en" })
+    );
+    expect(getDentistFamilyPage("appointment", "/family-dental").seo).toEqual(
+      expect.objectContaining({ canonicalPath: "/family-dental/appointment", locale: "en" })
+    );
+    expect(getRestaurantFastCasualPage("order", "/counter").seo).toEqual(
+      expect.objectContaining({ canonicalPath: "/counter/order", locale: "en" })
+    );
   });
 });
 
@@ -283,6 +340,18 @@ describe("batch one content", () => {
     expect(createTemplatePath("/demo", "")).toBe("/demo");
     expect(createTemplateNavigation("/demo", [{ label: "Details", slug: "details" }])).toEqual([
       { label: "Details", href: "/demo/details" }
+    ]);
+    expect(
+      appendTemplateNavigationLinks(
+        [{ label: "Details", href: "/demo/details" }],
+        [
+          { label: "Details duplicate", href: "/demo/details" },
+          { label: "Contact", href: "/demo/contact" }
+        ]
+      )
+    ).toEqual([
+      { label: "Details", href: "/demo/details" },
+      { label: "Contact", href: "/demo/contact" }
     ]);
     expect(
       resolveTemplatePage<"" | "details", RoutableTemplatePage<"" | "details">>({

@@ -8,6 +8,11 @@ import { beautySpaContent, dentistClinicalContent, hotelLuxuryContent } from "./
 import { beautySalonContent, dentistCosmeticContent, hotelBoutiqueContent } from "./batch-two";
 import { restaurantBistroContent, shopFashionContent, shopLifestyleContent } from "./batch-three";
 import { barCocktailContent, barPubContent, barRooftopContent } from "./batch-four";
+import {
+  dentistFamilyContent,
+  hotelResortContent,
+  restaurantFastCasualContent
+} from "./batch-five";
 import { createStaticContentSource } from "./static-source";
 
 export type TemplateCategorySlug =
@@ -302,8 +307,8 @@ export const templateRegistry = [
     visualMood: "Bright, relaxed, scenic, immersive, spacious",
     primaryCta: "Plan your escape",
     secondaryCta: "View activities",
-    previewHref: notStartedHref("hotel-03-resort"),
-    status: "not-started",
+    previewHref: "/templates/hotel-03-resort",
+    status: "complete",
     requiredPages: [
       "Home",
       "Rooms/Villas",
@@ -320,11 +325,22 @@ export const templateRegistry = [
       "404"
     ],
     requiredComponents: [
+      "Scenic resort hero",
+      "Room/villa cards",
+      "Room/villa detail layout",
       "Activity cards",
+      "Wellness feature section",
+      "Dining teaser",
       "Family modules",
+      "Seasonal offers",
+      "Experience itinerary",
       "Booking CTA",
       "Gallery",
-      "Location block"
+      "Guest reviews",
+      "Location block",
+      "Booking inquiry form",
+      "FAQ",
+      "Footer"
     ]
   },
   {
@@ -404,11 +420,12 @@ export const templateRegistry = [
     visualMood: "Friendly, warm, approachable, safe, bright",
     primaryCta: "Book family visit",
     secondaryCta: "First visit guide",
-    previewHref: notStartedHref("dentist-03-family"),
-    status: "not-started",
+    previewHref: "/templates/dentist-03-family",
+    status: "complete",
     requiredPages: [
       "Home",
       "Services",
+      "Service Detail",
       "Kids Dentistry",
       "Preventive Care",
       "Team",
@@ -420,10 +437,21 @@ export const templateRegistry = [
       "404"
     ],
     requiredComponents: [
+      "Family-friendly hero",
       "Family service cards",
+      "Kids dentistry section",
+      "Preventive care section",
+      "First visit checklist",
+      "Team profiles",
+      "Patient comfort section",
+      "Parent information block",
       "Parent testimonials",
       "Appointment form",
-      "Location block"
+      "Emergency/contact CTA",
+      "Opening hours",
+      "Location block",
+      "FAQ",
+      "Footer"
     ]
   },
   {
@@ -603,8 +631,8 @@ export const templateRegistry = [
     visualMood: "Energetic, clear, colorful, efficient",
     primaryCta: "Order online",
     secondaryCta: "View menu",
-    previewHref: notStartedHref("restaurant-03-fast-casual"),
-    status: "not-started",
+    previewHref: "/templates/restaurant-03-fast-casual",
+    status: "complete",
     requiredPages: [
       "Home",
       "Menu",
@@ -618,11 +646,21 @@ export const templateRegistry = [
       "404"
     ],
     requiredComponents: [
+      "Fast-casual hero",
       "Order mode selector",
+      "Menu category sections",
       "Menu cards",
+      "Menu item detail layout",
+      "Dietary/allergen labels",
+      "Order CTA",
+      "Pickup/takeaway info",
       "Location chooser",
       "Catering CTA",
-      "FAQ"
+      "Value proposition blocks",
+      "Reviews",
+      "Contact/location block",
+      "FAQ",
+      "Footer"
     ]
   },
   {
@@ -1224,6 +1262,9 @@ export const staticContentSource = createStaticContentSource([
   barCocktailContent,
   barPubContent,
   barRooftopContent,
+  hotelResortContent,
+  dentistFamilyContent,
+  restaurantFastCasualContent,
   hotelLuxuryContent,
   hotelBoutiqueContent,
   beautySpaContent,
@@ -1242,3 +1283,4 @@ export * from "./batch-one";
 export * from "./batch-two";
 export * from "./batch-three";
 export * from "./batch-four";
+export * from "./batch-five";

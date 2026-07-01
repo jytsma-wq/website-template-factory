@@ -8,9 +8,12 @@ import {
   type BeautySpaPageSlug,
   type DentistCosmeticPageSlug,
   type DentistClinicalPageSlug,
+  type DentistFamilyPageSlug,
   type HotelBoutiquePageSlug,
   type HotelLuxuryPageSlug,
+  type HotelResortPageSlug,
   type RestaurantBistroPageSlug,
+  type RestaurantFastCasualPageSlug,
   type RestaurantPageSlug,
   type ShopFashionPageSlug,
   type ShopLifestylePageSlug,
@@ -43,31 +46,43 @@ import {
 import {
   DentistClinicalTemplate,
   DentistCosmeticTemplate,
+  DentistFamilyTemplate,
   dentistClinicalTemplateConfig,
   dentistCosmeticTemplateConfig,
+  dentistFamilyTemplateConfig,
   getDentistClinicalSeo,
   getDentistCosmeticSeo,
+  getDentistFamilySeo,
   isDentistClinicalSlug,
-  isDentistCosmeticSlug
+  isDentistCosmeticSlug,
+  isDentistFamilySlug
 } from "@website-template-factory/template-dentist";
 import {
   HotelBoutiqueTemplate,
   HotelLuxuryTemplate,
+  HotelResortTemplate,
   getHotelBoutiqueSeo,
   getHotelLuxurySeo,
+  getHotelResortSeo,
   hotelBoutiqueTemplateConfig,
   hotelLuxuryTemplateConfig,
+  hotelResortTemplateConfig,
   isHotelBoutiqueSlug,
-  isHotelLuxurySlug
+  isHotelLuxurySlug,
+  isHotelResortSlug
 } from "@website-template-factory/template-hotel";
 import {
   RestaurantBistroTemplate,
+  RestaurantFastCasualTemplate,
   RestaurantFineDiningTemplate,
   getRestaurantBistroSeo,
+  getRestaurantFastCasualSeo,
   getRestaurantFineDiningSeo,
   isRestaurantBistroSlug,
+  isRestaurantFastCasualSlug,
   isRestaurantFineDiningSlug,
   restaurantBistroTemplateConfig,
+  restaurantFastCasualTemplateConfig,
   restaurantFineDiningTemplateConfig
 } from "@website-template-factory/template-restaurant";
 import {
@@ -147,6 +162,23 @@ const completedTemplateRoutes = [
     )
   },
   {
+    id: hotelResortTemplateConfig.id,
+    pageSlugs: hotelResortTemplateConfig.pageSlugs,
+    isSlug: isHotelResortSlug,
+    notFoundSeo: {
+      title: "Resort hotel page not found",
+      description: "Missing route for the resort hotel template."
+    },
+    getSeo: (slug) => getHotelResortSeo(slug as HotelResortPageSlug),
+    render: (slug) => (
+      <HotelResortTemplate
+        slug={slug as HotelResortPageSlug}
+        basePath={hotelResortTemplateConfig.defaultBasePath}
+        heroImageSrc={hotelResortTemplateConfig.defaultHeroImage}
+      />
+    )
+  },
+  {
     id: beautySalonTemplateConfig.id,
     pageSlugs: beautySalonTemplateConfig.pageSlugs,
     isSlug: isBeautySalonSlug,
@@ -215,6 +247,23 @@ const completedTemplateRoutes = [
     )
   },
   {
+    id: dentistFamilyTemplateConfig.id,
+    pageSlugs: dentistFamilyTemplateConfig.pageSlugs,
+    isSlug: isDentistFamilySlug,
+    notFoundSeo: {
+      title: "Family dentist page not found",
+      description: "Missing route for the family dentist template."
+    },
+    getSeo: (slug) => getDentistFamilySeo(slug as DentistFamilyPageSlug),
+    render: (slug) => (
+      <DentistFamilyTemplate
+        slug={slug as DentistFamilyPageSlug}
+        basePath={dentistFamilyTemplateConfig.defaultBasePath}
+        heroImageSrc={dentistFamilyTemplateConfig.defaultHeroImage}
+      />
+    )
+  },
+  {
     id: restaurantFineDiningTemplateConfig.id,
     pageSlugs: restaurantFineDiningTemplateConfig.pageSlugs,
     isSlug: isRestaurantFineDiningSlug,
@@ -245,6 +294,23 @@ const completedTemplateRoutes = [
         slug={slug as RestaurantBistroPageSlug}
         basePath={restaurantBistroTemplateConfig.defaultBasePath}
         heroImageSrc={restaurantBistroTemplateConfig.defaultHeroImage}
+      />
+    )
+  },
+  {
+    id: restaurantFastCasualTemplateConfig.id,
+    pageSlugs: restaurantFastCasualTemplateConfig.pageSlugs,
+    isSlug: isRestaurantFastCasualSlug,
+    notFoundSeo: {
+      title: "Fast casual restaurant page not found",
+      description: "Missing route for the fast casual restaurant template."
+    },
+    getSeo: (slug) => getRestaurantFastCasualSeo(slug as RestaurantFastCasualPageSlug),
+    render: (slug) => (
+      <RestaurantFastCasualTemplate
+        slug={slug as RestaurantFastCasualPageSlug}
+        basePath={restaurantFastCasualTemplateConfig.defaultBasePath}
+        heroImageSrc={restaurantFastCasualTemplateConfig.defaultHeroImage}
       />
     )
   },

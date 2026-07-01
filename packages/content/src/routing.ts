@@ -46,6 +46,22 @@ export function createTemplateNavigation<TSlug extends string>(
   }));
 }
 
+export function appendTemplateNavigationLinks(
+  links: readonly TemplateNavigationLink[],
+  extraLinks: readonly TemplateNavigationLink[]
+): TemplateNavigationLink[] {
+  const seen = new Set<string>();
+
+  return [...links, ...extraLinks].filter((link) => {
+    if (seen.has(link.href)) {
+      return false;
+    }
+
+    seen.add(link.href);
+    return true;
+  });
+}
+
 export function resolveTemplatePage<
   TSlug extends string,
   TPage extends RoutableTemplatePage<TSlug>

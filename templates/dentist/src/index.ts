@@ -19,3 +19,11 @@ export {
   isDentistCosmeticSlug,
   type DentistCosmeticTemplateProps
 } from "./dentist-02-premium-cosmetic/preview";
+
+export {
+  DentistFamilyTemplate,
+  dentistFamilyTemplateConfig,
+  getDentistFamilySeo,
+  isDentistFamilySlug,
+  type DentistFamilyTemplateProps
+} from "./dentist-03-family/preview";

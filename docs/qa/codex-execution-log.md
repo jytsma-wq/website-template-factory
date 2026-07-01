@@ -773,6 +773,157 @@ Artifacts:
 
 Status: Pass. Template scores remain at least 88/100 and AI-generic risk remains Low.
 
+## Phase Batch 5 Implementation
+
+Date: 2026-07-01
+
+Scope:
+
+- Built Batch 5 templates:
+  - `hotel-03-resort`
+  - `dentist-03-family`
+  - `restaurant-03-fast-casual`
+- Preserved static content as the default source and kept Sanity optional.
+- Kept the showcase route as a thin preview shell.
+- Did not start Batch 6.
+- Did not commit Batch 5 automatically.
+
+Implementation:
+
+- Added normalized Batch 5 content, route helpers, SEO-ready page metadata, local validation copy
+  and language-neutral locale fields in `packages/content/src/batch-five.ts`.
+- Registered all three templates as complete in the content registry and static content source.
+- Added template package renderers in:
+  - `templates/hotel/src/hotel-03-resort/preview.tsx`
+  - `templates/dentist/src/dentist-03-family/preview.tsx`
+  - `templates/restaurant/src/restaurant-03-fast-casual/preview.tsx`
+- Added generated original hero assets under `apps/showcase/public/templates/`.
+- Added Batch 5 content registry tests.
+
+Browser preview:
+
+- In-app Browser smoke was attempted earlier, but selected-tab automation timed out.
+- Fallback used automated Chrome against the active preview target `http://localhost:3001`.
+- Viewports checked: 375px, 768px, 1024px, 1440px.
+- Browser route matrix: 140 route-width checks across Batch 5 routes and 404 routes.
+- Interaction checks: 15 checks covering mobile nav, desktop nav, FAQ and forms.
+- Showcase checks: 3 category filters, 3 Batch 5 links and 3 primary CTA click paths.
+- Regression checks: 13 existing completed-template home routes.
+- Result: pass with no app console errors, no hydration errors, no page errors after filtering known
+  Next dev `performance.measure` instrumentation noise, no broken routes and no horizontal overflow.
+- Screenshots retained under `docs/qa/screenshots/batch-5/`.
+
+Scores:
+
+- `hotel-03-resort`: 91 / 100, Premium, AI-generic risk Low.
+- `dentist-03-family`: 91 / 100, Premium, AI-generic risk Low.
+- `restaurant-03-fast-casual`: 92 / 100, Premium, AI-generic risk Low.
+
+Fixes applied:
+
+- Removed a duplicate `FAQ` footer link in `restaurant-03-fast-casual` that caused a React
+  duplicate-key console warning.
+
+Verification commands:
+
+- `git status --short`: intended Batch 5 files visible to Git review.
+- `git diff --stat`: reviewed.
+- `git diff --check`: pass.
+- `git diff --cached --stat`: no staged changes at pre-stage check.
+- `git diff --cached --check`: pass.
+- `pnpm install`: pass, already up to date.
+- `pnpm run --if-present format`: pass.
+- `pnpm lint`: pass.
+- `pnpm typecheck`: pass.
+- `pnpm test`: pass, 5 files and 28 tests.
+- `pnpm build`: pass, showcase generated 163 static pages.
+- `pnpm run --if-present e2e`: no root script configured; command exited cleanly with no output.
+
+Artifacts:
+
+- Added `docs/qa/hotel-03-resort-audit.md`.
+- Added `docs/qa/hotel-03-resort-scorecard.md`.
+- Added `docs/qa/dentist-03-family-audit.md`.
+- Added `docs/qa/dentist-03-family-scorecard.md`.
+- Added `docs/qa/restaurant-03-fast-casual-audit.md`.
+- Added `docs/qa/restaurant-03-fast-casual-scorecard.md`.
+
+Status: Pass for Batch 5 implementation and QA. Batch 5 is intentionally left uncommitted for
+review.
+
+## Phase Batch 5 Acceptance Gate
+
+Date: 2026-07-01
+
+Scope:
+
+- Prove Batch 5 is stable before commit.
+- Completed templates checked:
+  - `hotel-03-resort`
+  - `dentist-03-family`
+  - `restaurant-03-fast-casual`
+
+Browser preview:
+
+- In-app Browser connection was attempted, but selected-tab navigation timed out.
+- Fallback used automated Chrome against `http://localhost:3001`.
+- Viewports checked: 375px, 768px, 1024px, 1440px.
+- Route matrix: 140 route-width checks across Batch 5 routes and intentional 404 routes.
+- Interaction checks: 15 checks covering mobile navigation, desktop navigation, FAQ and forms.
+- CTA/showcase/regression checks: 3 primary CTA paths, 3 showcase category filters/links and 13
+  existing completed-template home routes.
+- Result: pass with no app console errors, no hydration errors, no broken routes, no horizontal
+  overflow and no High AI-generic risk.
+
+Scores:
+
+- `hotel-03-resort`: 91 / 100, Premium, AI-generic risk Low.
+- `dentist-03-family`: 91 / 100, Premium, AI-generic risk Low.
+- `restaurant-03-fast-casual`: 92 / 100, Premium, AI-generic risk Low.
+
+Artifacts:
+
+- Added `docs/qa/batch-5-acceptance-gate.md`.
+
+Status: Pass. Batch 5 is stable and above the 88-point threshold.
+
+## Phase Batch 5 Refactor
+
+Date: 2026-07-01
+
+Scope:
+
+- Reduce high-value duplication after the Batch 5 acceptance gate.
+- Preserve visual uniqueness and avoid over-abstracting template-specific sections.
+
+Refactored:
+
+- Added `appendTemplateNavigationLinks` in `packages/content/src/routing.ts`.
+- Replaced repeated Batch 5 footer link assembly with the shared deduping helper.
+- Added a unit assertion for duplicate href removal.
+
+Intentionally not refactored:
+
+- Unique hero compositions.
+- Resort room/activity/family/wellness sections.
+- Family dentist service, first-visit, prevention and comfort sections.
+- Fast-casual menu, item detail, order and catering sections.
+- Typography, color direction, spacing rhythm and generated image direction.
+
+Browser preview:
+
+- Target: `http://localhost:3001`.
+- Post-refactor matrix: 140 route-width checks, 15 interaction checks, 3 CTA checks, 3 showcase
+  checks and 13 regression home checks.
+- Result: pass with no app console errors, no hydration errors, no duplicate footer hrefs, no
+  horizontal overflow and no route failures.
+
+Artifacts:
+
+- Added `docs/qa/batch-5-refactor-report.md`.
+
+Status: Pass. Template scores remain at least 88 / 100 and AI-generic risk remains Low.
+
 ## Phase Batch 4 Acceptance Gate
 
 Date: 2026-07-01

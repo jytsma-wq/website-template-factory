@@ -19,3 +19,11 @@ export {
   restaurantBistroTemplateConfig,
   type RestaurantBistroTemplateProps
 } from "./restaurant-02-bistro/preview";
+
+export {
+  RestaurantFastCasualTemplate,
+  getRestaurantFastCasualSeo,
+  isRestaurantFastCasualSlug,
+  restaurantFastCasualTemplateConfig,
+  type RestaurantFastCasualTemplateProps
+} from "./restaurant-03-fast-casual/preview";
