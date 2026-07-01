@@ -13,6 +13,7 @@ import {
   hotelResortContent,
   restaurantFastCasualContent
 } from "./batch-five";
+import { beautyAestheticContent, shopSpecialtyContent } from "./batch-six";
 import { createStaticContentSource } from "./static-source";
 
 export type TemplateCategorySlug =
@@ -224,8 +225,6 @@ export const templateIds = [
 ] as const;
 
 export type TemplateId = (typeof templateIds)[number];
-
-const notStartedHref = (id: TemplateId) => `/templates/${id}`;
 
 export const templateRegistry = [
   {
@@ -527,21 +526,24 @@ export const templateRegistry = [
     id: "beauty-03-aesthetic-clinic",
     category: "beauty-salon",
     name: "Aesthetic Clinic",
-    positioning: "Aesthetic clinic for skin treatments, injectables, laser and advanced beauty.",
+    positioning:
+      "Consultation-led aesthetic clinic for facial aesthetics, skin quality planning and safety-first practitioner trust.",
     visualMood: "Clinical-luxury, minimal, precise, high-trust",
     primaryCta: "Book consultation",
     secondaryCta: "View treatments",
-    previewHref: notStartedHref("beauty-03-aesthetic-clinic"),
-    status: "not-started",
+    previewHref: "/templates/beauty-03-aesthetic-clinic",
+    status: "complete",
     requiredPages: [
       "Home",
       "Treatments",
       "Treatment Detail",
-      "Results",
+      "Facial Aesthetics",
+      "Skin Treatments",
+      "Results / Gallery",
       "Practitioners",
-      "Technology",
-      "Pricing",
-      "Consultation",
+      "Technology / Safety",
+      "Pricing / Consultation",
+      "Aftercare",
       "Contact",
       "FAQ",
       "404"
@@ -550,7 +552,10 @@ export const templateRegistry = [
       "Consultation form",
       "Results placeholder",
       "Practitioner cards",
-      "Technology proof"
+      "Safety and hygiene section",
+      "Technology proof",
+      "Aftercare guidance",
+      "SEO metadata"
     ]
   },
   {
@@ -819,20 +824,22 @@ export const templateRegistry = [
     id: "shop-03-specialty",
     category: "shop",
     name: "Specialty Retail",
-    positioning: "Specialty retail shop for niche products, expert advice and premium selection.",
+    positioning:
+      "Specialty retail shop for niche safe products, expert guidance, specs, comparison and cart-preview conversion.",
     visualMood: "Expert, trustworthy, clean, product-focused",
     primaryCta: "Browse products",
-    secondaryCta: "Read buying guide",
-    previewHref: notStartedHref("shop-03-specialty"),
-    status: "not-started",
+    secondaryCta: "Get expert advice",
+    previewHref: "/templates/shop-03-specialty",
+    status: "complete",
     requiredPages: [
       "Home",
       "Products",
       "Product Detail",
+      "Categories",
+      "Product Comparison",
       "Buying Guide",
-      "About",
-      "Reviews",
       "Expert Advice",
+      "Reviews",
       "Cart Preview",
       "Contact",
       "FAQ",
@@ -841,9 +848,12 @@ export const templateRegistry = [
     requiredComponents: [
       "Product specs",
       "Comparison table",
+      "Buying guide",
       "Reviews",
       "Expert advice CTA",
-      "Cart preview"
+      "Cart preview",
+      "Newsletter",
+      "SEO metadata"
     ]
   }
 ] as const satisfies readonly TemplateSummary[];
@@ -1265,6 +1275,8 @@ export const staticContentSource = createStaticContentSource([
   hotelResortContent,
   dentistFamilyContent,
   restaurantFastCasualContent,
+  beautyAestheticContent,
+  shopSpecialtyContent,
   hotelLuxuryContent,
   hotelBoutiqueContent,
   beautySpaContent,
@@ -1284,3 +1296,4 @@ export * from "./batch-two";
 export * from "./batch-three";
 export * from "./batch-four";
 export * from "./batch-five";
+export * from "./batch-six";

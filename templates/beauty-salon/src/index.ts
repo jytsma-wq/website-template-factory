@@ -19,3 +19,11 @@ export {
   isBeautySpaSlug,
   type BeautySpaTemplateProps
 } from "./beauty-02-spa/preview";
+
+export {
+  BeautyAestheticTemplate,
+  beautyAestheticTemplateConfig,
+  getBeautyAestheticSeo,
+  isBeautyAestheticSlug,
+  type BeautyAestheticTemplateProps
+} from "./beauty-03-aesthetic-clinic/preview";

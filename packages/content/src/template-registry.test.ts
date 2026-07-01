@@ -3,6 +3,8 @@ import { describe, expect, it } from "vitest";
 import {
   beautySpaContent,
   beautySpaPageSlugs,
+  beautyAestheticContent,
+  beautyAestheticPageSlugs,
   beautySalonContent,
   beautySalonPageSlugs,
   barCocktailContent,
@@ -12,6 +14,7 @@ import {
   barRooftopContent,
   barRooftopPageSlugs,
   appendTemplateNavigationLinks,
+  createBeautyAestheticPath,
   createBeautySalonPath,
   createBarCocktailPath,
   createBarPubPath,
@@ -30,6 +33,7 @@ import {
   createRestaurantFineDiningPath,
   createShopFashionPath,
   createShopLifestylePath,
+  createShopSpecialtyPath,
   dentistCosmeticContent,
   dentistCosmeticPageSlugs,
   dentistClinicalContent,
@@ -43,6 +47,7 @@ import {
   getBarRooftopPage,
   getBeautySalonPage,
   getBeautySpaPage,
+  getBeautyAestheticPage,
   getDentistCosmeticPage,
   getDentistClinicalPage,
   getDentistFamilyPage,
@@ -51,6 +56,7 @@ import {
   getHotelResortPage,
   getShopFashionPage,
   getShopLifestylePage,
+  getShopSpecialtyPage,
   getRestaurantFineDiningNavigation,
   getRestaurantPage,
   hotelBoutiqueContent,
@@ -71,6 +77,8 @@ import {
   shopFashionPageSlugs,
   shopLifestyleContent,
   shopLifestylePageSlugs,
+  shopSpecialtyContent,
+  shopSpecialtyPageSlugs,
   templateRegistry,
   type RoutableTemplatePage
 } from "./index";
@@ -116,7 +124,7 @@ describe("template registry", () => {
     }
   });
 
-  it("marks the pilot, Batch 1, Batch 2, Batch 3, Batch 4 and Batch 5 templates as complete", () => {
+  it("marks the completed 18-template set as complete", () => {
     const completedTemplates = templateRegistry
       .filter((template) => template.status === "complete")
       .map((template) => template.id);
@@ -130,6 +138,7 @@ describe("template registry", () => {
       "dentist-03-family",
       "beauty-01-salon",
       "beauty-02-spa",
+      "beauty-03-aesthetic-clinic",
       "restaurant-01-fine-dining",
       "restaurant-02-bistro",
       "restaurant-03-fast-casual",
@@ -137,7 +146,8 @@ describe("template registry", () => {
       "bar-02-pub",
       "bar-03-rooftop",
       "shop-01-fashion",
-      "shop-02-lifestyle"
+      "shop-02-lifestyle",
+      "shop-03-specialty"
     ]);
 
     expect(getTemplateById("restaurant-01-fine-dining").requiredPages).toEqual([
@@ -152,6 +162,49 @@ describe("template registry", () => {
       "FAQ",
       "404"
     ]);
+  });
+});
+
+describe("batch six content", () => {
+  it("contains required aesthetic clinic and specialty shop page slugs with safe forms", () => {
+    expect(beautyAestheticPageSlugs).toContain("technology-safety");
+    expect(beautyAestheticPageSlugs).toContain("pricing-consultation");
+    expect(beautyAestheticPageSlugs).toContain("treatments/facial-balance-consultation");
+    expect(shopSpecialtyPageSlugs).toContain("products/grind-by-weight-scale");
+    expect(shopSpecialtyPageSlugs).toContain("comparison");
+    expect(shopSpecialtyPageSlugs).toContain("cart-preview");
+
+    expect(beautyAestheticContent.consultationForm.fields.map((field) => field.name)).toContain(
+      "focus"
+    );
+    expect(shopSpecialtyContent.cartPreview.fields.map((field) => field.name)).toContain("product");
+    expect(shopSpecialtyContent.newsletter.fields.map((field) => field.name)).toEqual([
+      "email",
+      "topic"
+    ]);
+
+    expect(beautyAestheticContent.business.reviewReminder).toContain("medical");
+    expect(beautyAestheticContent.hero.safetyNote).toContain("qualified practitioners");
+    expect(shopSpecialtyContent.cartPreview.description).toContain("commerce backend");
+    expect(shopSpecialtyContent.faq.map((item) => item.answer).join(" ")).toContain(
+      "Stock, shipping, tax"
+    );
+  });
+
+  it("derives Batch 6 paths and metadata from caller-provided base paths", () => {
+    expect(createBeautyAestheticPath("/clinic", "technology-safety")).toBe(
+      "/clinic/technology-safety"
+    );
+    expect(createShopSpecialtyPath("/coffee", "products/grind-by-weight-scale")).toBe(
+      "/coffee/products/grind-by-weight-scale"
+    );
+
+    expect(getBeautyAestheticPage("pricing-consultation", "/clinic").seo).toEqual(
+      expect.objectContaining({ canonicalPath: "/clinic/pricing-consultation", locale: "en" })
+    );
+    expect(getShopSpecialtyPage("cart-preview", "/coffee").seo).toEqual(
+      expect.objectContaining({ canonicalPath: "/coffee/cart-preview", locale: "en" })
+    );
   });
 });
 

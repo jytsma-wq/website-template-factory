@@ -773,6 +773,160 @@ Artifacts:
 
 Status: Pass. Template scores remain at least 88/100 and AI-generic risk remains Low.
 
+## Phase Batch 6 Implementation
+
+Date: 2026-07-01
+
+Scope:
+
+- Built final planned templates:
+  - `beauty-03-aesthetic-clinic`
+  - `shop-03-specialty`
+- Did not start final release audit.
+- Did not add new Sanity work.
+- Did not commit.
+
+Implemented:
+
+- Static Batch 6 content model and route helpers in `packages/content/src/batch-six.ts`.
+- Completed registry entries and static content source registration.
+- Showcase route wiring for both Batch 6 templates.
+- `beauty-03-aesthetic-clinic` preview with consultation-led treatment pages, safety, practitioners,
+  aftercare, pricing/consultation form, contact, FAQ, and 404 coverage.
+- `shop-03-specialty` preview with products, product detail, categories, comparison, buying guide,
+  expert advice, reviews, cart preview form, contact, FAQ, and 404 coverage.
+- Original PNG hero assets for both templates.
+
+Scores:
+
+- `beauty-03-aesthetic-clinic`: 92 / 100, Premium, AI-generic risk Low.
+- `shop-03-specialty`: 92 / 100, Premium, AI-generic risk Low.
+
+Browser preview:
+
+- In-app Browser was attempted first and connected, but timed out during the route matrix.
+- Fallback used Chrome via Playwright against `http://localhost:3001`.
+- Viewports checked: 375px, 768px, 1024px, 1440px.
+- Browser matrix: 132 route-width checks covering all Batch 6 routes, required 404 routes, and prior
+  completed-template home regressions at 375px and 1440px.
+- Interaction checks covered showcase links, desktop navigation, mobile navigation, FAQ toggles,
+  consultation form validation/success, and cart-preview form validation/success.
+- Result: pass with zero failures, zero valid-route console errors, no hydration errors, no broken
+  visible images, and no horizontal overflow.
+
+Browser screenshot artifacts:
+
+- `docs/qa/screenshots/batch-6/beauty-03-home-375.png`
+- `docs/qa/screenshots/batch-6/beauty-03-home-1440.png`
+- `docs/qa/screenshots/batch-6/shop-03-home-375.png`
+- `docs/qa/screenshots/batch-6/shop-03-home-1440.png`
+
+Command verification:
+
+- `git status --short`: pass, intended Batch 6 files visible before staging.
+- `git diff --stat`: pass.
+- `git diff --check`: pass, line-ending warnings only.
+- `git diff --cached --stat`: pass, no staged diff before final Batch 6 staging.
+- `git diff --cached --check`: pass.
+- `pnpm install`: pass, already up to date.
+- `pnpm run --if-present format`: pass.
+- `pnpm lint`: pass.
+- `pnpm typecheck`: pass.
+- `pnpm test`: pass, 5 files / 30 tests.
+- `pnpm build`: pass, including 184 generated showcase pages.
+- `pnpm run --if-present e2e`: pass/no root script configured.
+
+Status: Implementation and browser QA pass for Batch 6. Batch 6 is intentionally left uncommitted for review.
+
+## Phase Batch 6 Acceptance Gate
+
+Date: 2026-07-01
+
+Scope:
+
+- Prove Batch 6 is stable before refactor and commit.
+- Completed templates checked:
+  - `beauty-03-aesthetic-clinic`
+  - `shop-03-specialty`
+- Did not start final release audit during the gate.
+
+Browser preview:
+
+- In-app Browser control was attempted, but the browser global was not exposed in the node REPL
+  after the earlier selected-tab timeout.
+- Fallback used automated Chrome via Playwright against `http://localhost:3001`.
+- Viewports checked: 375px, 768px, 1024px, 1440px.
+- Browser matrix: 136 route-width checks covering showcase, all Batch 6 routes, intentional 404
+  routes and prior completed-template home regressions.
+- Interaction checks: 9 checks covering mobile navigation, desktop navigation, FAQ toggles,
+  consultation form validation/success, cart-preview form validation/success and showcase filters.
+- Result: pass with no route failures, no hydration errors, no valid-route console errors, no
+  horizontal overflow and no High AI-generic risk.
+
+Scores:
+
+- `beauty-03-aesthetic-clinic`: 92 / 100, Premium, AI-generic risk Low.
+- `shop-03-specialty`: 92 / 100, Premium, AI-generic risk Low.
+
+Artifacts:
+
+- Added `docs/qa/batch-6-acceptance-gate.md`.
+- Refreshed final screenshots under `docs/qa/screenshots/batch-6/`.
+
+Status: Pass. Batch 6 is stable and above the 88-point threshold.
+
+## Phase Batch 6 Refactor
+
+Date: 2026-07-01
+
+Scope:
+
+- Refactor high-value duplication after the Batch 6 acceptance gate.
+- Preserve visual uniqueness and avoid making the final two templates generic.
+
+Refactor decision:
+
+- No production code refactor was applied.
+- Shared behavior is already handled by existing UI, routing, form, FAQ, SEO and footer-link
+  helpers.
+- Remaining repetition is template-specific hero, section, conversion and visual composition.
+
+Intentionally not refactored:
+
+- Aesthetic clinic safety, practitioner, treatment suitability and aftercare sections.
+- Specialty shop product-spec, comparison, buying-guide and cart-preview sections.
+- Template-specific typography, palettes, spacing, imagery and legal/commercial copy.
+
+Browser preview:
+
+- Focused post-refactor Chrome pass completed 12 route checks and 4 interaction checks.
+- Routes checked: home, form and FAQ routes for both Batch 6 templates.
+- Viewports checked: 375px and 1440px.
+- Result: pass with no route failures, no valid-route console errors, no hydration errors, no
+  horizontal overflow and working primary CTA/mobile navigation flows.
+
+Artifacts:
+
+- Added `docs/qa/batch-6-refactor-report.md`.
+
+Command verification:
+
+- `git status --short`: pass, intended Batch 6 files and QA docs visible.
+- `git diff --stat`: pass.
+- `git diff --check`: pass.
+- `git diff --cached --stat`: pass.
+- `git diff --cached --check`: pass.
+- `pnpm install`: pass, already up to date.
+- `pnpm run --if-present format`: pass.
+- `pnpm lint`: pass.
+- `pnpm typecheck`: pass.
+- `pnpm test`: pass, 5 files / 30 tests.
+- `pnpm build`: pass, including 184 generated showcase pages.
+- `pnpm run --if-present e2e`: pass/no root script configured.
+
+Status: Pass. No high-value code abstraction was available without reducing Batch 6 visual
+distinctiveness.
+
 ## Phase Batch 5 Implementation
 
 Date: 2026-07-01

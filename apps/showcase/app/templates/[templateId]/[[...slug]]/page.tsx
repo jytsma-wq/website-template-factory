@@ -6,6 +6,7 @@ import {
   type BarRooftopPageSlug,
   type BeautySalonPageSlug,
   type BeautySpaPageSlug,
+  type BeautyAestheticPageSlug,
   type DentistCosmeticPageSlug,
   type DentistClinicalPageSlug,
   type DentistFamilyPageSlug,
@@ -17,6 +18,7 @@ import {
   type RestaurantPageSlug,
   type ShopFashionPageSlug,
   type ShopLifestylePageSlug,
+  type ShopSpecialtyPageSlug,
   type TemplateId
 } from "@website-template-factory/content";
 import {
@@ -35,12 +37,16 @@ import {
 } from "@website-template-factory/template-bar";
 import {
   BeautySalonTemplate,
+  BeautyAestheticTemplate,
   BeautySpaTemplate,
   beautySalonTemplateConfig,
+  beautyAestheticTemplateConfig,
   beautySpaTemplateConfig,
   getBeautySalonSeo,
+  getBeautyAestheticSeo,
   getBeautySpaSeo,
   isBeautySalonSlug,
+  isBeautyAestheticSlug,
   isBeautySpaSlug
 } from "@website-template-factory/template-beauty-salon";
 import {
@@ -88,12 +94,16 @@ import {
 import {
   ShopFashionTemplate,
   ShopLifestyleTemplate,
+  ShopSpecialtyTemplate,
   getShopFashionSeo,
   getShopLifestyleSeo,
+  getShopSpecialtySeo,
   isShopFashionSlug,
   isShopLifestyleSlug,
+  isShopSpecialtySlug,
   shopFashionTemplateConfig,
-  shopLifestyleTemplateConfig
+  shopLifestyleTemplateConfig,
+  shopSpecialtyTemplateConfig
 } from "@website-template-factory/template-shop";
 import { Badge, Container, createSeoMetadata, type SEOInput } from "@website-template-factory/ui";
 import Link from "next/link";
@@ -209,6 +219,23 @@ const completedTemplateRoutes = [
         slug={slug as BeautySpaPageSlug}
         basePath={beautySpaTemplateConfig.defaultBasePath}
         heroImageSrc={beautySpaTemplateConfig.defaultHeroImage}
+      />
+    )
+  },
+  {
+    id: beautyAestheticTemplateConfig.id,
+    pageSlugs: beautyAestheticTemplateConfig.pageSlugs,
+    isSlug: isBeautyAestheticSlug,
+    notFoundSeo: {
+      title: "Aesthetic clinic page not found",
+      description: "Missing route for the aesthetic clinic template."
+    },
+    getSeo: (slug) => getBeautyAestheticSeo(slug as BeautyAestheticPageSlug),
+    render: (slug) => (
+      <BeautyAestheticTemplate
+        slug={slug as BeautyAestheticPageSlug}
+        basePath={beautyAestheticTemplateConfig.defaultBasePath}
+        heroImageSrc={beautyAestheticTemplateConfig.defaultHeroImage}
       />
     )
   },
@@ -345,6 +372,23 @@ const completedTemplateRoutes = [
         slug={slug as ShopLifestylePageSlug}
         basePath={shopLifestyleTemplateConfig.defaultBasePath}
         heroImageSrc={shopLifestyleTemplateConfig.defaultHeroImage}
+      />
+    )
+  },
+  {
+    id: shopSpecialtyTemplateConfig.id,
+    pageSlugs: shopSpecialtyTemplateConfig.pageSlugs,
+    isSlug: isShopSpecialtySlug,
+    notFoundSeo: {
+      title: "Specialty shop page not found",
+      description: "Missing route for the specialty retail template."
+    },
+    getSeo: (slug) => getShopSpecialtySeo(slug as ShopSpecialtyPageSlug),
+    render: (slug) => (
+      <ShopSpecialtyTemplate
+        slug={slug as ShopSpecialtyPageSlug}
+        basePath={shopSpecialtyTemplateConfig.defaultBasePath}
+        heroImageSrc={shopSpecialtyTemplateConfig.defaultHeroImage}
       />
     )
   },

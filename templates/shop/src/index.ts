@@ -19,3 +19,11 @@ export {
   shopLifestyleTemplateConfig,
   type ShopLifestyleTemplateProps
 } from "./shop-02-lifestyle/preview";
+
+export {
+  ShopSpecialtyTemplate,
+  getShopSpecialtySeo,
+  isShopSpecialtySlug,
+  shopSpecialtyTemplateConfig,
+  type ShopSpecialtyTemplateProps
+} from "./shop-03-specialty/preview";
