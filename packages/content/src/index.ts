@@ -7,6 +7,7 @@ import {
 import { beautySpaContent, dentistClinicalContent, hotelLuxuryContent } from "./batch-one";
 import { beautySalonContent, dentistCosmeticContent, hotelBoutiqueContent } from "./batch-two";
 import { restaurantBistroContent, shopFashionContent, shopLifestyleContent } from "./batch-three";
+import { barCocktailContent, barPubContent, barRooftopContent } from "./batch-four";
 import { createStaticContentSource } from "./static-source";
 
 export type TemplateCategorySlug =
@@ -632,11 +633,12 @@ export const templateRegistry = [
     visualMood: "Dark, cinematic, refined, moody, elegant",
     primaryCta: "Reserve a table",
     secondaryCta: "View drinks",
-    previewHref: notStartedHref("bar-01-cocktail"),
-    status: "not-started",
+    previewHref: "/templates/bar-01-cocktail",
+    status: "complete",
     requiredPages: [
       "Home",
       "Drinks",
+      "Signature Cocktails",
       "Events",
       "Private Hire",
       "Gallery",
@@ -661,8 +663,8 @@ export const templateRegistry = [
     visualMood: "Warm, friendly, textured, social",
     primaryCta: "Book a table",
     secondaryCta: "See events",
-    previewHref: notStartedHref("bar-02-pub"),
-    status: "not-started",
+    previewHref: "/templates/bar-02-pub",
+    status: "complete",
     requiredPages: [
       "Home",
       "Food Menu",
@@ -691,14 +693,15 @@ export const templateRegistry = [
     visualMood: "Urban, stylish, sunset/nightlife, premium",
     primaryCta: "Book rooftop experience",
     secondaryCta: "See events",
-    previewHref: notStartedHref("bar-03-rooftop"),
-    status: "not-started",
+    previewHref: "/templates/bar-03-rooftop",
+    status: "complete",
     requiredPages: [
       "Home",
       "Drinks",
       "Food",
       "Events",
       "Private Bookings",
+      "Group Packages",
       "Gallery",
       "Reservations",
       "Contact",
@@ -708,7 +711,7 @@ export const templateRegistry = [
     requiredComponents: [
       "Skyline hero",
       "Events cards",
-      "Bottle service",
+      "Group packages",
       "Reservation form",
       "Gallery"
     ]
@@ -1218,6 +1221,9 @@ export function getRestaurantPage(
 export const staticContentSource = createStaticContentSource([
   restaurantFineDiningContent,
   restaurantBistroContent,
+  barCocktailContent,
+  barPubContent,
+  barRooftopContent,
   hotelLuxuryContent,
   hotelBoutiqueContent,
   beautySpaContent,
@@ -1235,3 +1241,4 @@ export { createStaticContentSource } from "./static-source";
 export * from "./batch-one";
 export * from "./batch-two";
 export * from "./batch-three";
+export * from "./batch-four";

@@ -5,7 +5,16 @@ import {
   beautySpaPageSlugs,
   beautySalonContent,
   beautySalonPageSlugs,
+  barCocktailContent,
+  barCocktailPageSlugs,
+  barPubContent,
+  barPubPageSlugs,
+  barRooftopContent,
+  barRooftopPageSlugs,
   createBeautySalonPath,
+  createBarCocktailPath,
+  createBarPubPath,
+  createBarRooftopPath,
   createTemplateNavigation,
   createTemplatePath,
   createBeautySpaPath,
@@ -22,6 +31,9 @@ import {
   dentistClinicalContent,
   dentistClinicalPageSlugs,
   getRestaurantBistroPage,
+  getBarCocktailPage,
+  getBarPubPage,
+  getBarRooftopPage,
   getBeautySalonPage,
   getBeautySpaPage,
   getDentistCosmeticPage,
@@ -91,7 +103,7 @@ describe("template registry", () => {
     }
   });
 
-  it("marks the pilot, Batch 1, Batch 2 and Batch 3 templates as complete", () => {
+  it("marks the pilot, Batch 1, Batch 2, Batch 3 and Batch 4 templates as complete", () => {
     const completedTemplates = templateRegistry
       .filter((template) => template.status === "complete")
       .map((template) => template.id);
@@ -105,6 +117,9 @@ describe("template registry", () => {
       "beauty-02-spa",
       "restaurant-01-fine-dining",
       "restaurant-02-bistro",
+      "bar-01-cocktail",
+      "bar-02-pub",
+      "bar-03-rooftop",
       "shop-01-fashion",
       "shop-02-lifestyle"
     ]);
@@ -121,6 +136,37 @@ describe("template registry", () => {
       "FAQ",
       "404"
     ]);
+  });
+});
+
+describe("batch four content", () => {
+  it("contains required bar page slugs with content-driven booking forms", () => {
+    expect(barCocktailPageSlugs).toContain("signature-cocktails");
+    expect(barPubPageSlugs).toContain("sports");
+    expect(barRooftopPageSlugs).toContain("group-packages");
+
+    expect(barCocktailContent.booking.fields.map((field) => field.name)).toContain("bookingType");
+    expect(barPubContent.booking.fields.map((field) => field.name)).toContain("visitType");
+    expect(barRooftopContent.booking.fields.map((field) => field.name)).toContain("bookingType");
+
+    expect(barCocktailContent.menuSections.map((section) => section.name)).toContain("Zero Proof");
+    expect(barRooftopContent.accessNotes.join(" ")).toContain("weather");
+  });
+
+  it("derives Batch 4 paths and metadata from caller-provided base paths", () => {
+    expect(createBarCocktailPath("/cocktail", "private-hire")).toBe("/cocktail/private-hire");
+    expect(createBarPubPath("/pub", "sports")).toBe("/pub/sports");
+    expect(createBarRooftopPath("/deck", "group-packages")).toBe("/deck/group-packages");
+
+    expect(getBarCocktailPage("reservations", "/cocktail").seo).toEqual(
+      expect.objectContaining({ canonicalPath: "/cocktail/reservations", locale: "en" })
+    );
+    expect(getBarPubPage("bookings", "/pub").seo).toEqual(
+      expect.objectContaining({ canonicalPath: "/pub/bookings", locale: "en" })
+    );
+    expect(getBarRooftopPage("private-bookings", "/deck").seo).toEqual(
+      expect.objectContaining({ canonicalPath: "/deck/private-bookings", locale: "en" })
+    );
   });
 });
 

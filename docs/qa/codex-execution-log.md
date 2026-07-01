@@ -773,6 +773,236 @@ Artifacts:
 
 Status: Pass. Template scores remain at least 88/100 and AI-generic risk remains Low.
 
+## Phase Batch 4 Acceptance Gate
+
+Date: 2026-07-01
+
+Scope:
+
+- Prove Batch 4 is stable before refactor and commit.
+- Completed templates checked:
+  - `bar-01-cocktail`
+  - `bar-02-pub`
+  - `bar-03-rooftop`
+
+Browser preview:
+
+- In-app Browser smoke check passed on `/templates/bar-01-cocktail`.
+- Production preview target: `http://localhost:3003`.
+- Viewports checked: 375px, 768px, 1024px, 1440px.
+- Browser route matrix: 148 route-width checks across Batch 4 routes, 404 routes and regression homes.
+- Clean real-route console pass: 116 checks.
+- Bar category filter exposed all three Batch 4 templates and set `aria-pressed="true"`.
+- Result: pass with no console errors, hydration errors, broken images, horizontal overflow or route failures.
+
+Scores:
+
+- `bar-01-cocktail`: 92 / 100, Premium, AI-generic risk Low.
+- `bar-02-pub`: 91 / 100, Premium, AI-generic risk Low.
+- `bar-03-rooftop`: 92 / 100, Premium, AI-generic risk Low.
+
+Artifacts:
+
+- Added `docs/qa/batch-4-acceptance-gate.md`.
+- Reused final QA screenshots under `docs/qa/screenshots/batch-4/`.
+
+Status: Pass. No High AI-generic risk remains.
+
+## Phase Batch 4 Refactor
+
+Date: 2026-07-01
+
+Scope:
+
+- Refactor high-value duplication after the Batch 4 acceptance gate.
+- Preserve cocktail, pub and rooftop visual identity.
+
+Refactored:
+
+- Added `templates/bar/src/shared/route-utils.ts`.
+- Replaced repeated slug guard logic in the three bar preview wrappers.
+- Replaced repeated SEO resolver logic in the three bar preview wrappers.
+
+Intentionally not refactored:
+
+- Unique hero compositions.
+- Variant palettes, spacing, typography rhythm and media framing.
+- Bar-specific menu, events, sports, packages, private hire and access-planning sections.
+- Booking copy and responsible-hospitality context.
+
+Browser preview:
+
+- In-app Browser visual/viewport checks completed against `http://localhost:3001`.
+- System Chrome interaction matrix completed 24 route-width checks.
+- Routes checked:
+  - `/templates/bar-01-cocktail`
+  - `/templates/bar-01-cocktail/reservations`
+  - `/templates/bar-02-pub`
+  - `/templates/bar-02-pub/bookings`
+  - `/templates/bar-03-rooftop`
+  - `/templates/bar-03-rooftop/reservations`
+- Viewports checked: 375px, 768px, 1024px, 1440px.
+- Result: pass with no console errors, page errors, broken images or horizontal overflow.
+- Mobile navigation opened at 375px and 768px.
+- Empty booking/reservation form submissions produced local accessible validation errors.
+
+Command verification:
+
+- `git status --short`: pass, intended Batch 4 files visible before final staging.
+- `git diff --stat`: pass.
+- `git diff --check`: pass, line-ending warnings only.
+- `git diff --cached --stat`: pass.
+- `git diff --cached --check`: pass.
+- `pnpm install`: pass, already up to date.
+- `pnpm run --if-present format`: pass.
+- `pnpm lint`: pass.
+- `pnpm typecheck`: pass.
+- `pnpm test`: pass, 5 files / 26 tests.
+- `pnpm build`: pass, including 134 generated showcase pages.
+- `pnpm run --if-present e2e`: pass/no root script configured.
+
+Artifacts:
+
+- Added `docs/qa/batch-4-refactor-report.md`.
+
+Status: Pass. Template scores remain at least 88/100 and AI-generic risk remains Low.
+
+## Phase Batch 3 Checkpoint Commit
+
+Date: 2026-07-01
+
+Scope:
+
+- Create the checkpoint commit after Batch 3 acceptance and refactor gates passed.
+- Do not start Batch 4 during the commit step.
+
+Result:
+
+- Commit created: `81f85a5` (`Add Batch 3 shop and bistro templates`).
+- Working tree was clean immediately after the commit.
+
+Command verification:
+
+- `git status --short`: pass, clean before Batch 4 work started.
+- `pnpm install`: pass, already up to date.
+- `pnpm run --if-present format`: pass.
+- `pnpm lint`: pass.
+- `pnpm typecheck`: pass.
+- `pnpm test`: pass, 5 files / 24 tests.
+- `pnpm build`: pass, 109 generated showcase pages.
+- `pnpm run --if-present e2e`: pass/no root script configured.
+
+Status: Pass.
+
+## Phase Batch 4 Bar Templates
+
+Date: 2026-07-01
+
+Scope:
+
+- Build only:
+  - `bar-01-cocktail`
+  - `bar-02-pub`
+  - `bar-03-rooftop`
+- Do not start Batch 5.
+- Do not commit Batch 4 automatically.
+
+Implementation:
+
+- Added typed Batch 4 content in `packages/content/src/batch-four.ts`.
+- Registered all three bar templates as complete in the template registry and static content source.
+- Added bar template renderers in `templates/bar`.
+- Wired the showcase route to render the three completed bar templates.
+- Added original local hero PNG assets for cocktail, pub and rooftop previews.
+- Added a shared favicon to prevent browser-level missing-resource noise.
+- Added Batch 4 QA audits, scorecards and build report.
+
+Scores:
+
+- `bar-01-cocktail`: 92 / 100, Premium, AI-generic risk Low.
+- `bar-02-pub`: 91 / 100, Premium, AI-generic risk Low.
+- `bar-03-rooftop`: 92 / 100, Premium, AI-generic risk Low.
+
+Browser preview:
+
+- Production preview target: `http://localhost:3003`.
+- Direct in-app Browser control was not exposed by tool discovery; Chrome browser automation was used against the same local production preview.
+- Viewports checked: 375px, 768px, 1024px, 1440px.
+- Full route matrix: 148 checks covering Batch 4 real routes, Batch 4 404 routes, showcase homepage and completed-template regression home routes.
+- Real-route console pass: 116 checks, no console errors, no hydration errors.
+- Interaction checks: 16 checks covering mobile navigation, desktop navigation, FAQ toggles, form validation/success, primary CTA flow and showcase links.
+- Result: pass with no route failures, no real-route console errors, no hydration errors, no broken images and no horizontal overflow.
+
+Fixes during QA:
+
+- Reduced Batch 4 mobile hero type scale.
+- Moved the cocktail proof strip below the hero image so the mobile first viewport includes visual context.
+- Forced rooftop header and secondary CTA colors to fix contrast.
+- Restarted production preview after adding the favicon and rechecked console output.
+
+Artifacts:
+
+- Added `docs/qa/bar-01-cocktail-audit.md`.
+- Added `docs/qa/bar-01-cocktail-scorecard.md`.
+- Added `docs/qa/bar-02-pub-audit.md`.
+- Added `docs/qa/bar-02-pub-scorecard.md`.
+- Added `docs/qa/bar-03-rooftop-audit.md`.
+- Added `docs/qa/bar-03-rooftop-scorecard.md`.
+- Added `docs/qa/batch-4-build-report.md`.
+- Added screenshots under `docs/qa/screenshots/batch-4/`.
+
+Final command verification:
+
+- `git status --short`: pass, intended Batch 4 source/docs/assets visible before staging.
+- `git diff --stat`: pass.
+- `git diff --check`: pass, line-ending warnings only.
+- `git diff --cached --stat`: pass, no staged diff before final Batch 4 staging.
+- `git diff --cached --check`: pass.
+- `pnpm install`: pass, already up to date.
+- `pnpm run --if-present format`: pass.
+- `pnpm lint`: pass.
+- `pnpm typecheck`: pass.
+- `pnpm test`: pass, 5 files / 26 tests.
+- `pnpm build`: pass, 134 generated showcase pages.
+- `pnpm run --if-present e2e`: pass/no root script configured.
+
+Status: Pass for Batch 4 implementation and QA. Batch 4 is intentionally left uncommitted for review.
+
+## Phase Batch 4 Acceptance Gate
+
+Date: 2026-07-01
+
+Scope:
+
+- Prove Batch 4 is stable before refactor and commit.
+- Completed templates checked:
+  - `bar-01-cocktail`
+  - `bar-02-pub`
+  - `bar-03-rooftop`
+
+Browser preview:
+
+- In-app Browser smoke check passed on `/templates/bar-01-cocktail` with no console errors, no overflow and no broken images.
+- Production preview target: `http://localhost:3003`.
+- Viewports checked: 375px, 768px, 1024px, 1440px.
+- Full Chrome browser route matrix: 148 checks across Batch 4 routes, 404 routes, showcase homepage and regression home routes.
+- Clean real-route console pass: 116 checks, no console errors, no hydration errors.
+- Interaction checks covered mobile navigation, desktop navigation, primary CTA flow, FAQ toggles, form validation/success and showcase links.
+- Bar category filter check passed and exposed all three Batch 4 templates.
+
+Scores:
+
+- `bar-01-cocktail`: 92 / 100, Premium, AI-generic risk Low.
+- `bar-02-pub`: 91 / 100, Premium, AI-generic risk Low.
+- `bar-03-rooftop`: 92 / 100, Premium, AI-generic risk Low.
+
+Artifacts:
+
+- Added `docs/qa/batch-4-acceptance-gate.md`.
+- Added screenshots under `docs/qa/screenshots/batch-4-acceptance/`.
+
+Status: Pass. No High AI-generic risk remains.
+
 Final command verification before commit:
 
 - `git status --short`: pass, intended staged Batch 2/Sanity work plus unstaged refactor docs before final staging.

@@ -59,6 +59,9 @@ importers:
       '@website-template-factory/content':
         specifier: workspace:*
         version: link:../../packages/content
+      '@website-template-factory/template-bar':
+        specifier: workspace:*
+        version: link:../../templates/bar
       '@website-template-factory/template-beauty-salon':
         specifier: workspace:*
         version: link:../../templates/beauty-salon
@@ -109,7 +112,23 @@ importers:
         specifier: '>=18.2.0'
         version: 19.2.7
 
-  templates/bar: {}
+  templates/bar:
+    dependencies:
+      '@website-template-factory/content':
+        specifier: workspace:*
+        version: link:../../packages/content
+      '@website-template-factory/tokens':
+        specifier: workspace:*
+        version: link:../../packages/tokens
+      '@website-template-factory/ui':
+        specifier: workspace:*
+        version: link:../../packages/ui
+      next:
+        specifier: latest
+        version: 16.2.9(@babel/core@7.29.7)(react-dom@19.2.7(react@19.2.7))(react@19.2.7)
+      react:
+        specifier: latest
+        version: 19.2.7
 
   templates/beauty-salon:
     dependencies:

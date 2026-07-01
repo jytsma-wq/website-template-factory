@@ -1,6 +1,9 @@
 import {
   getTemplateById,
   templateIds,
+  type BarCocktailPageSlug,
+  type BarPubPageSlug,
+  type BarRooftopPageSlug,
   type BeautySalonPageSlug,
   type BeautySpaPageSlug,
   type DentistCosmeticPageSlug,
@@ -13,6 +16,20 @@ import {
   type ShopLifestylePageSlug,
   type TemplateId
 } from "@website-template-factory/content";
+import {
+  BarCocktailTemplate,
+  BarPubTemplate,
+  BarRooftopTemplate,
+  barCocktailTemplateConfig,
+  barPubTemplateConfig,
+  barRooftopTemplateConfig,
+  getBarCocktailSeo,
+  getBarPubSeo,
+  getBarRooftopSeo,
+  isBarCocktailSlug,
+  isBarPubSlug,
+  isBarRooftopSlug
+} from "@website-template-factory/template-bar";
 import {
   BeautySalonTemplate,
   BeautySpaTemplate,
@@ -262,6 +279,57 @@ const completedTemplateRoutes = [
         slug={slug as ShopLifestylePageSlug}
         basePath={shopLifestyleTemplateConfig.defaultBasePath}
         heroImageSrc={shopLifestyleTemplateConfig.defaultHeroImage}
+      />
+    )
+  },
+  {
+    id: barCocktailTemplateConfig.id,
+    pageSlugs: barCocktailTemplateConfig.pageSlugs,
+    isSlug: isBarCocktailSlug,
+    notFoundSeo: {
+      title: "Cocktail bar page not found",
+      description: "Missing route for the premium cocktail bar template."
+    },
+    getSeo: (slug) => getBarCocktailSeo(slug as BarCocktailPageSlug),
+    render: (slug) => (
+      <BarCocktailTemplate
+        slug={slug as BarCocktailPageSlug}
+        basePath={barCocktailTemplateConfig.defaultBasePath}
+        heroImageSrc={barCocktailTemplateConfig.defaultHeroImage}
+      />
+    )
+  },
+  {
+    id: barPubTemplateConfig.id,
+    pageSlugs: barPubTemplateConfig.pageSlugs,
+    isSlug: isBarPubSlug,
+    notFoundSeo: {
+      title: "Pub page not found",
+      description: "Missing route for the modern pub template."
+    },
+    getSeo: (slug) => getBarPubSeo(slug as BarPubPageSlug),
+    render: (slug) => (
+      <BarPubTemplate
+        slug={slug as BarPubPageSlug}
+        basePath={barPubTemplateConfig.defaultBasePath}
+        heroImageSrc={barPubTemplateConfig.defaultHeroImage}
+      />
+    )
+  },
+  {
+    id: barRooftopTemplateConfig.id,
+    pageSlugs: barRooftopTemplateConfig.pageSlugs,
+    isSlug: isBarRooftopSlug,
+    notFoundSeo: {
+      title: "Rooftop bar page not found",
+      description: "Missing route for the rooftop bar template."
+    },
+    getSeo: (slug) => getBarRooftopSeo(slug as BarRooftopPageSlug),
+    render: (slug) => (
+      <BarRooftopTemplate
+        slug={slug as BarRooftopPageSlug}
+        basePath={barRooftopTemplateConfig.defaultBasePath}
+        heroImageSrc={barRooftopTemplateConfig.defaultHeroImage}
       />
     )
   }
