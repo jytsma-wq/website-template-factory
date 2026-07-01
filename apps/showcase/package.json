@@ -1,0 +1,22 @@
+{
+  "name": "@website-template-factory/showcase",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "next dev -p 3001",
+    "build": "next build",
+    "lint": "eslint . --max-warnings=0",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run --passWithNoTests"
+  },
+  "dependencies": {
+    "@website-template-factory/content": "workspace:*",
+    "@website-template-factory/template-restaurant": "workspace:*",
+    "@website-template-factory/tokens": "workspace:*",
+    "@website-template-factory/ui": "workspace:*",
+    "next": "latest",
+    "react": "latest",
+    "react-dom": "latest"
+  }
+}

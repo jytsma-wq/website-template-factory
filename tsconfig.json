@@ -1,0 +1,16 @@
+{
+  "extends": "./tsconfig.base.json",
+  "files": [],
+  "references": [
+    { "path": "./apps/showcase" },
+    { "path": "./packages/ui" },
+    { "path": "./packages/tokens" },
+    { "path": "./packages/content" },
+    { "path": "./templates/hotel" },
+    { "path": "./templates/dentist" },
+    { "path": "./templates/beauty-salon" },
+    { "path": "./templates/restaurant" },
+    { "path": "./templates/bar" },
+    { "path": "./templates/shop" }
+  ]
+}
