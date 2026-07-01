@@ -1,0 +1,22 @@
+export const restaurantContentByTemplateQuery = `*[_type == "restaurantTemplateContent" && templateId == $templateId][0]{
+  _id,
+  _type,
+  templateId,
+  menuSections[]{
+    name,
+    description,
+    items[]{
+      name,
+      description,
+      price,
+      dietary,
+      allergens
+    }
+  },
+  events[]{
+    title,
+    date,
+    time,
+    description
+  }
+}`;

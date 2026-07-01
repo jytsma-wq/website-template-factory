@@ -1,28 +1,43 @@
 import {
   getTemplateById,
   templateIds,
+  type BeautySalonPageSlug,
   type BeautySpaPageSlug,
+  type DentistCosmeticPageSlug,
   type DentistClinicalPageSlug,
+  type HotelBoutiquePageSlug,
   type HotelLuxuryPageSlug,
   type RestaurantPageSlug,
   type TemplateId
 } from "@website-template-factory/content";
 import {
+  BeautySalonTemplate,
   BeautySpaTemplate,
+  beautySalonTemplateConfig,
   beautySpaTemplateConfig,
+  getBeautySalonSeo,
   getBeautySpaSeo,
+  isBeautySalonSlug,
   isBeautySpaSlug
 } from "@website-template-factory/template-beauty-salon";
 import {
   DentistClinicalTemplate,
+  DentistCosmeticTemplate,
   dentistClinicalTemplateConfig,
+  dentistCosmeticTemplateConfig,
   getDentistClinicalSeo,
-  isDentistClinicalSlug
+  getDentistCosmeticSeo,
+  isDentistClinicalSlug,
+  isDentistCosmeticSlug
 } from "@website-template-factory/template-dentist";
 import {
+  HotelBoutiqueTemplate,
   HotelLuxuryTemplate,
+  getHotelBoutiqueSeo,
   getHotelLuxurySeo,
+  hotelBoutiqueTemplateConfig,
   hotelLuxuryTemplateConfig,
+  isHotelBoutiqueSlug,
   isHotelLuxurySlug
 } from "@website-template-factory/template-hotel";
 import {
@@ -81,6 +96,40 @@ const completedTemplateRoutes = [
     )
   },
   {
+    id: hotelBoutiqueTemplateConfig.id,
+    pageSlugs: hotelBoutiqueTemplateConfig.pageSlugs,
+    isSlug: isHotelBoutiqueSlug,
+    notFoundSeo: {
+      title: "Boutique hotel page not found",
+      description: "Missing route for the boutique hotel template."
+    },
+    getSeo: (slug) => getHotelBoutiqueSeo(slug as HotelBoutiquePageSlug),
+    render: (slug) => (
+      <HotelBoutiqueTemplate
+        slug={slug as HotelBoutiquePageSlug}
+        basePath={hotelBoutiqueTemplateConfig.defaultBasePath}
+        heroImageSrc={hotelBoutiqueTemplateConfig.defaultHeroImage}
+      />
+    )
+  },
+  {
+    id: beautySalonTemplateConfig.id,
+    pageSlugs: beautySalonTemplateConfig.pageSlugs,
+    isSlug: isBeautySalonSlug,
+    notFoundSeo: {
+      title: "Salon page not found",
+      description: "Missing route for the beauty salon template."
+    },
+    getSeo: (slug) => getBeautySalonSeo(slug as BeautySalonPageSlug),
+    render: (slug) => (
+      <BeautySalonTemplate
+        slug={slug as BeautySalonPageSlug}
+        basePath={beautySalonTemplateConfig.defaultBasePath}
+        heroImageSrc={beautySalonTemplateConfig.defaultHeroImage}
+      />
+    )
+  },
+  {
     id: beautySpaTemplateConfig.id,
     pageSlugs: beautySpaTemplateConfig.pageSlugs,
     isSlug: isBeautySpaSlug,
@@ -94,6 +143,23 @@ const completedTemplateRoutes = [
         slug={slug as BeautySpaPageSlug}
         basePath={beautySpaTemplateConfig.defaultBasePath}
         heroImageSrc={beautySpaTemplateConfig.defaultHeroImage}
+      />
+    )
+  },
+  {
+    id: dentistCosmeticTemplateConfig.id,
+    pageSlugs: dentistCosmeticTemplateConfig.pageSlugs,
+    isSlug: isDentistCosmeticSlug,
+    notFoundSeo: {
+      title: "Cosmetic dentist page not found",
+      description: "Missing route for the premium cosmetic dentist template."
+    },
+    getSeo: (slug) => getDentistCosmeticSeo(slug as DentistCosmeticPageSlug),
+    render: (slug) => (
+      <DentistCosmeticTemplate
+        slug={slug as DentistCosmeticPageSlug}
+        basePath={dentistCosmeticTemplateConfig.defaultBasePath}
+        heroImageSrc={dentistCosmeticTemplateConfig.defaultHeroImage}
       />
     )
   },

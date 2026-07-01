@@ -28,3 +28,4 @@ export { createSeoMetadata, JsonLd, type SEOInput } from "./seo";
 export { ServiceCard } from "./service-card";
 export { SplitSection } from "./split-section";
 export { TestimonialCard } from "./testimonial-card";
+export { TemplatePageIntro } from "./template-page-intro";

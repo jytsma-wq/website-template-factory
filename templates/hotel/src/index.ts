@@ -11,3 +11,11 @@ export {
   isHotelLuxurySlug,
   type HotelLuxuryTemplateProps
 } from "./hotel-01-luxury/preview";
+
+export {
+  HotelBoutiqueTemplate,
+  getHotelBoutiqueSeo,
+  hotelBoutiqueTemplateConfig,
+  isHotelBoutiqueSlug,
+  type HotelBoutiqueTemplateProps
+} from "./hotel-02-boutique/preview";

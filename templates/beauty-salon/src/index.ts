@@ -5,6 +5,14 @@ export const templateFamily = {
 } as const;
 
 export {
+  BeautySalonTemplate,
+  beautySalonTemplateConfig,
+  getBeautySalonSeo,
+  isBeautySalonSlug,
+  type BeautySalonTemplateProps
+} from "./beauty-01-salon/preview";
+
+export {
   BeautySpaTemplate,
   beautySpaTemplateConfig,
   getBeautySpaSeo,

@@ -4,6 +4,9 @@ import {
   resolveTemplatePage,
   type RoutableTemplatePage
 } from "./routing";
+import { beautySpaContent, dentistClinicalContent, hotelLuxuryContent } from "./batch-one";
+import { beautySalonContent, dentistCosmeticContent, hotelBoutiqueContent } from "./batch-two";
+import { createStaticContentSource } from "./static-source";
 
 export type TemplateCategorySlug =
   "hotel" | "dentist" | "beauty-salon" | "restaurant" | "bar" | "shop";
@@ -265,9 +268,9 @@ export const templateRegistry = [
     positioning: "Independent boutique hotel for design-conscious travelers.",
     visualMood: "Artistic, intimate, local, warm, stylish",
     primaryCta: "Reserve your room",
-    secondaryCta: "Explore neighborhood",
-    previewHref: notStartedHref("hotel-02-boutique"),
-    status: "not-started",
+    secondaryCta: "Discover the neighborhood",
+    previewHref: "/templates/hotel-02-boutique",
+    status: "complete",
     requiredPages: [
       "Home",
       "Rooms",
@@ -366,9 +369,9 @@ export const templateRegistry = [
     positioning: "Premium cosmetic dentistry and implant clinic.",
     visualMood: "Elegant, precise, high-trust, premium, polished",
     primaryCta: "Schedule consultation",
-    secondaryCta: "View smile gallery",
-    previewHref: notStartedHref("dentist-02-premium-cosmetic"),
-    status: "not-started",
+    secondaryCta: "View treatment options",
+    previewHref: "/templates/dentist-02-premium-cosmetic",
+    status: "complete",
     requiredPages: [
       "Home",
       "Cosmetic Dentistry",
@@ -428,9 +431,9 @@ export const templateRegistry = [
     positioning: "Stylish hair and beauty salon for cuts, color, styling and treatments.",
     visualMood: "Fashionable, polished, modern, confident",
     primaryCta: "Book treatment",
-    secondaryCta: "View lookbook",
-    previewHref: notStartedHref("beauty-01-salon"),
-    status: "not-started",
+    secondaryCta: "View services",
+    previewHref: "/templates/beauty-01-salon",
+    status: "complete",
     requiredPages: [
       "Home",
       "Services",
@@ -1211,5 +1214,19 @@ export function getRestaurantPage(
   });
 }
 
+export const staticContentSource = createStaticContentSource([
+  restaurantFineDiningContent,
+  hotelLuxuryContent,
+  hotelBoutiqueContent,
+  beautySpaContent,
+  beautySalonContent,
+  dentistClinicalContent,
+  dentistCosmeticContent
+]);
+
+export * from "./content-source";
+export * from "./localization";
 export * from "./routing";
+export { createStaticContentSource } from "./static-source";
 export * from "./batch-one";
+export * from "./batch-two";

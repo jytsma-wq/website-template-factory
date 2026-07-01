@@ -49,6 +49,51 @@ type LocalizedValue<T> = Record<string, T>;
 
 The first pilot currently uses one locale, `en`, but the model must not make `en`, `nl`, or any other locale mandatory for future sites.
 
+## Content Source Contract
+
+All content backends must map into the shared `ContentSource` contract in `packages/content`.
+
+Required global methods:
+
+- `getSiteConfig`
+- `getBusinessInfo`
+- `getNavigation`
+- `getSEO`
+- `getPages`
+- `getPage`
+- `getGallery`
+- `getTestimonials`
+- `getFAQ`
+- `getLocations`
+- `getOpeningHours`
+- `getFormsConfig`
+
+Required industry methods:
+
+- `getRooms`
+- `getRoomDetail`
+- `getHotelOffers`
+- `getTreatments`
+- `getTreatmentDetail`
+- `getPractitioners`
+- `getServices`
+- `getServiceDetail`
+- `getMenuSections`
+- `getMenuItems`
+- `getProducts`
+- `getProductDetail`
+- `getCollections`
+- `getEvents`
+
+Static content is the default adapter. Optional CMS adapters, including Sanity, must normalize data
+into these contracts before template renderers receive it.
+
+## Sanity CMS Mapping
+
+Sanity schemas live in `packages/cms-sanity` and must follow `docs/template-specs/sanity-standard.md`.
+CMS fields must not hard-code a specific language into field names. Use locale/value structures and
+the localization helpers in `packages/content`.
+
 ## Hotel Models
 
 | Model          | Required content                                                                              |

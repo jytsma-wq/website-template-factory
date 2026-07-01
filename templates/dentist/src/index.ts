@@ -11,3 +11,11 @@ export {
   isDentistClinicalSlug,
   type DentistClinicalTemplateProps
 } from "./dentist-01-clinical/preview";
+
+export {
+  DentistCosmeticTemplate,
+  dentistCosmeticTemplateConfig,
+  getDentistCosmeticSeo,
+  isDentistCosmeticSlug,
+  type DentistCosmeticTemplateProps
+} from "./dentist-02-premium-cosmetic/preview";

@@ -24,6 +24,9 @@ Each template must have:
 - Keep business copy in typed content files.
 - Keep route paths derived from a caller-provided base path.
 - Keep locale, direction, SEO, navigation, forms, and page content in content/config contracts.
+- Use `packages/content` content-source contracts for static and optional CMS-backed content.
+- Static content must remain the default and must not require CMS credentials.
+- Template packages must not import Sanity directly; CMS data must be normalized before render.
 - Use original placeholder content with concrete industry details.
 - Do not copy real restaurant, hotel, clinic, salon, bar, or shop copy.
 - Avoid generic lines such as "Experience excellence" or "Discover our passion."
@@ -51,7 +54,10 @@ Each template must have:
 - Reusable UI components must not hard-code major visible website text.
 - Template renderers must read navigation labels, CTA labels, form labels, SEO, and page copy from content/config.
 - SEO helpers must support localized canonical paths and language alternates.
+- CMS integrations must use arbitrary locale records or locale/value arrays, never language-specific
+  field names.
 - See `docs/template-specs/i18n-standard.md`.
+- See `docs/template-specs/sanity-standard.md` before adding Sanity-backed content.
 
 ## Page Requirements
 

@@ -1,0 +1,20 @@
+export const hotelContentByTemplateQuery = `*[_type == "hotelTemplateContent" && templateId == $templateId][0]{
+  _id,
+  _type,
+  templateId,
+  rooms[]{
+    name,
+    slug,
+    summary,
+    sleeps,
+    size,
+    priceFrom,
+    amenities
+  },
+  offers[]{
+    title,
+    date,
+    time,
+    description
+  }
+}`;

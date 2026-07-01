@@ -1,0 +1,29 @@
+export const dentistContentByTemplateQuery = `*[_type == "dentistTemplateContent" && templateId == $templateId][0]{
+  _id,
+  _type,
+  templateId,
+  treatments[]{
+    name,
+    slug,
+    summary,
+    duration,
+    priceFrom,
+    description,
+    expectations
+  },
+  practitioners[]{
+    name,
+    credentials,
+    role,
+    focus,
+    specialties
+  },
+  services[]{
+    name,
+    slug,
+    summary,
+    duration,
+    priceFrom
+  },
+  insurance
+}`;

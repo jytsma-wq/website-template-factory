@@ -547,3 +547,243 @@ Remaining issues:
 - The refactor deliberately leaves visual duplication in place when that duplication carries category identity.
 
 Status: Pass for scoped code refactor; Browser automation limitation logged.
+
+## Phase Optional Sanity CMS Integration
+
+Date: 2026-07-01
+
+Scope:
+
+- Add optional Sanity CMS integration layer.
+- Keep static content as the default.
+- Do not make showcase or templates depend on Sanity credentials.
+- Connect only `restaurant-01-fine-dining` as the first proof-of-concept surface.
+- Do not start Batch 2 and do not commit.
+
+Implemented:
+
+- Added `ContentSource` contracts, static adapter, and localization helpers in `packages/content`.
+- Added `packages/cms-sanity` with env parsing, guarded client factory, GROQ query modules, mappers,
+  schemas, and a Sanity content-source adapter.
+- Added `.env.example` placeholders for Sanity and optional Studio variables.
+- Added example-only Studio documentation/config under `apps/studio`.
+- Updated `docs/template-specs/sanity-standard.md`, `content-models.md`, `i18n-standard.md`, and
+  `template-build-standard.md`.
+- Added focused content-source and localization tests.
+- Marked the restaurant POC template config with `contentSource: "static"`.
+
+Browser preview:
+
+- Target: `http://localhost:3001` using `pnpm dev`.
+- Viewports checked: 375px, 768px, 1024px, 1440px.
+- Routes checked:
+  - `/`
+  - `/templates/restaurant-01-fine-dining`
+  - `/templates/restaurant-01-fine-dining/menu`
+  - `/templates/restaurant-01-fine-dining/tasting-menu`
+  - `/templates/restaurant-01-fine-dining/reservations`
+  - `/templates/restaurant-01-fine-dining/contact`
+  - `/templates/restaurant-01-fine-dining/faq`
+  - `/templates/restaurant-01-fine-dining/not-a-real-page`
+  - `/templates/hotel-01-luxury`
+  - `/templates/beauty-02-spa`
+  - `/templates/dentist-01-clinical`
+- Result: pass for expected H1/title content, no console errors, no hydration errors, no broken
+  images, and no horizontal overflow.
+- Interaction pass:
+  - Restaurant mobile navigation opened at 375px and navigated through the scoped mobile menu.
+  - Restaurant FAQ accordion opened a closed FAQ item.
+  - Restaurant reservation form showed field-level validation on empty submit.
+  - Restaurant primary CTA destination resolved to the reservations route.
+
+Command verification:
+
+- `pnpm run --if-present format`: pass.
+- `pnpm lint`: pass.
+- `pnpm typecheck`: pass.
+- `pnpm test`: pass, 5 files / 19 tests.
+- `pnpm build`: pass, including `packages/cms-sanity` and 58 generated showcase pages.
+
+Final Git and command matrix:
+
+- `git status --short`: pass, intended Sanity integration files staged.
+- `git diff --stat`: pass, no unstaged diff after staging.
+- `git diff --check`: pass.
+- `git diff --cached --stat`: pass, 48 staged files / 3358 insertions.
+- `git diff --cached --check`: pass.
+- `pnpm install`: pass, already up to date.
+- `pnpm run --if-present format`: pass, unchanged.
+- `pnpm lint`: pass.
+- `pnpm typecheck`: pass.
+- `pnpm test`: pass, 5 files / 19 tests.
+- `pnpm build`: pass, including `packages/cms-sanity` and 58 generated showcase pages.
+- `pnpm run --if-present e2e`: pass/no root script configured.
+
+Status: Pass after final Git staging; no commit requested.
+
+## Phase Batch 2 Templates
+
+Date: 2026-07-01
+
+Scope:
+
+- Build only Batch 2 templates:
+  - `hotel-02-boutique`
+  - `dentist-02-premium-cosmetic`
+  - `beauty-01-salon`
+- Preserve optional Sanity CMS compatibility and keep static content as the default.
+- Do not start Batch 3 and do not commit.
+
+Implemented:
+
+- Added typed Batch 2 content, route helpers, page metadata, form copy, and static content-source coverage.
+- Added completed showcase routes for all three Batch 2 templates.
+- Added template renderers for hotel boutique, premium cosmetic dentist, and editorial salon.
+- Added original local hero assets for all three templates.
+- Added QA audits and scorecards:
+  - `docs/qa/hotel-02-boutique-audit.md`
+  - `docs/qa/hotel-02-boutique-scorecard.md`
+  - `docs/qa/dentist-02-premium-cosmetic-audit.md`
+  - `docs/qa/dentist-02-premium-cosmetic-scorecard.md`
+  - `docs/qa/beauty-01-salon-audit.md`
+  - `docs/qa/beauty-01-salon-scorecard.md`
+
+Scores:
+
+- `hotel-02-boutique`: 91 / 100, Premium, AI-generic risk Low.
+- `dentist-02-premium-cosmetic`: 92 / 100, Premium, AI-generic risk Low.
+- `beauty-01-salon`: 93 / 100, Premium, AI-generic risk Low.
+- High AI-generic risk remaining: None.
+
+Browser preview:
+
+- Target: `http://localhost:3001` using the running showcase dev server.
+- Viewports checked: 375px, 768px, 1024px, 1440px.
+- Route matrix: 120 route-width checks across the 30 real Batch 2 routes.
+- 404 checks: all three templates checked at 375px and 1440px.
+- Showcase homepage checked for completed Batch 2 preview links.
+- Interaction pass:
+  - Mobile navigation opened at 375px for all three templates.
+  - Desktop navigation visible at desktop widths.
+  - Booking/consultation form validation passed at 375px and 1440px.
+  - FAQ accordion toggled at 375px and 1440px.
+- Result: pass for expected H1/title content, no horizontal overflow, no broken images, no console
+  errors, and no hydration errors.
+- Dev-mode note: the Next devtools portal exists in dev mode and was not treated as an app error.
+
+Fixes during QA:
+
+- Replaced hotel and dentist hero proof-strip opacity classes with explicit RGBA backgrounds after
+  Browser visual inspection showed weak contrast.
+- Removed one unused `Card` import from the salon renderer after lint caught it.
+
+Command verification:
+
+- `git status --short`: pass, intended staged Sanity files plus unstaged Batch 2 work visible before staging.
+- `git diff --stat`: pass.
+- `git diff --check`: pass.
+- `git diff --cached --stat`: pass.
+- `git diff --cached --check`: pass.
+- `pnpm install`: pass, already up to date.
+- `pnpm run --if-present format`: pass, unchanged after final edit.
+- `pnpm lint`: pass after removing the unused import.
+- `pnpm typecheck`: pass.
+- `pnpm test`: pass, 5 files / 22 tests.
+- `pnpm build`: pass, including `packages/cms-sanity` and 85 generated showcase pages.
+- `pnpm run --if-present e2e`: pass/no root script configured.
+
+Status: Pass for Batch 2 implementation and QA; no commit requested.
+
+## Phase Batch 2 Acceptance Gate
+
+Date: 2026-07-01
+
+Scope:
+
+- Prove Batch 2 is stable before any refactor, commit, or Batch 3 work.
+- Completed templates checked:
+  - `hotel-02-boutique`
+  - `dentist-02-premium-cosmetic`
+  - `beauty-01-salon`
+
+Browser preview:
+
+- Target: `http://localhost:3001`.
+- Viewports checked: 375px, 768px, 1024px, 1440px.
+- Browser matrix: 120 route-width checks across the 30 real Batch 2 routes.
+- Showcase homepage checked for completed Batch 2 preview links.
+- 404 routes checked at 375px and 1440px for all three templates.
+- Interaction checks:
+  - Mobile navigation opened at 375px for all three templates.
+  - Desktop navigation visible at desktop widths.
+  - Booking/consultation form validation worked at 375px and 1440px.
+  - FAQ accordions toggled at 375px and 1440px.
+- Result: pass for expected titles/H1s, no horizontal overflow, no broken images, no console errors,
+  and no hydration errors.
+
+Scores:
+
+- `hotel-02-boutique`: 91 / 100, Premium, AI-generic risk Low.
+- `dentist-02-premium-cosmetic`: 92 / 100, Premium, AI-generic risk Low.
+- `beauty-01-salon`: 93 / 100, Premium, AI-generic risk Low.
+
+Artifacts:
+
+- Added `docs/qa/batch-2-acceptance-gate.md`.
+
+Status: Pass. No High AI-generic risk remains.
+
+## Phase Batch 2 Refactor
+
+Date: 2026-07-01
+
+Scope:
+
+- Refactor high-value duplication after the Batch 2 acceptance gate.
+- Preserve visual uniqueness and avoid generic template abstraction.
+
+Refactored:
+
+- Added `TemplatePageIntro` in `packages/ui/src/template-page-intro.tsx`.
+- Exported it from `packages/ui/src/index.ts`.
+- Replaced the repeated Batch 2 inner-page intro shell in:
+  - `templates/hotel/src/hotel-02-boutique/preview.tsx`
+  - `templates/dentist/src/dentist-02-premium-cosmetic/preview.tsx`
+  - `templates/beauty-salon/src/beauty-01-salon/preview.tsx`
+
+Intentionally not refactored:
+
+- Unique hero compositions.
+- Category-specific service, treatment, room, offer, and pricing sections.
+- Template-specific gallery art direction.
+- Template-specific form fields, CTA copy, and conversion flow.
+
+Browser preview:
+
+- Target: `http://localhost:3001`.
+- Viewports checked: 375px, 768px, 1024px, 1440px.
+- Post-refactor matrix: 120 route-width checks across the 30 real Batch 2 routes.
+- Showcase links, mobile navigation, FAQ, and booking/consultation forms re-checked.
+- Result: pass with no horizontal overflow, no broken images, no console errors, and no hydration
+  errors.
+
+Artifacts:
+
+- Added `docs/qa/batch-2-refactor-report.md`.
+
+Status: Pass. Template scores remain at least 88/100 and AI-generic risk remains Low.
+
+Final command verification before commit:
+
+- `git status --short`: pass, intended staged Batch 2/Sanity work plus unstaged refactor docs before final staging.
+- `git diff --stat`: pass.
+- `git diff --check`: pass.
+- `git diff --cached --stat`: pass.
+- `git diff --cached --check`: pass.
+- `pnpm install`: pass, already up to date.
+- `pnpm run --if-present format`: pass, unchanged.
+- `pnpm lint`: pass.
+- `pnpm typecheck`: pass.
+- `pnpm test`: pass, 5 files / 22 tests.
+- `pnpm build`: pass, including 85 generated showcase pages.
+- `pnpm run --if-present e2e`: pass/no root script configured.

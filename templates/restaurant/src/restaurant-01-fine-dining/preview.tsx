@@ -2,6 +2,7 @@ import type { CSSProperties } from "react";
 
 import {
   createRestaurantFineDiningPath,
+  defaultContentSourceConfig,
   getRestaurantFineDiningNavigation,
   getRestaurantPage,
   restaurantFineDiningContent,
@@ -35,6 +36,7 @@ export const restaurantFineDiningTemplateConfig = {
   id: "restaurant-01-fine-dining",
   defaultBasePath: restaurantFineDiningDefaultBasePath,
   defaultHeroImage: "/templates/restaurant-01-fine-dining/hero-dining-room.png",
+  contentSource: defaultContentSourceConfig.contentSource,
   pageSlugs: restaurantFineDiningPageSlugs,
   locale: restaurantFineDiningContent.locale
 } as const;

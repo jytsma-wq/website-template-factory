@@ -20,6 +20,10 @@ Every template content/config must be able to define:
 
 No factory code may treat Dutch as the default website language. No factory code may force the same locale set on every template.
 
+CMS-backed content must not use language-specific field names such as `title_en`, `title_nl`, or
+`slug_ka`. Use arbitrary locale records or locale/value arrays, then resolve values through shared
+helpers.
+
 ## Rendering Rules
 
 - Template renderers must set `lang` and `dir` from content/config.
@@ -40,6 +44,19 @@ Localized SEO must support:
 - noindex where needed for preview-only routes
 
 The shared SEO helper must accept language alternates instead of assuming a single canonical language.
+
+## Helper Rules
+
+Use the shared helpers in `packages/content`:
+
+- `getLocalizedValue`
+- `getLocalizedSlug`
+- `getLocalizedSEO`
+- `getDirectionForLocale`
+- `detectMissingTranslations`
+
+Adapters must resolve locale fallback before passing visible text into template renderers or shared
+UI components.
 
 ## Form Rules
 

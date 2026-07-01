@@ -3,19 +3,31 @@ import { describe, expect, it } from "vitest";
 import {
   beautySpaContent,
   beautySpaPageSlugs,
+  beautySalonContent,
+  beautySalonPageSlugs,
+  createBeautySalonPath,
   createTemplateNavigation,
   createTemplatePath,
   createBeautySpaPath,
+  createDentistCosmeticPath,
   createDentistClinicalPath,
+  createHotelBoutiquePath,
   createHotelLuxuryPath,
   createRestaurantFineDiningPath,
+  dentistCosmeticContent,
+  dentistCosmeticPageSlugs,
   dentistClinicalContent,
   dentistClinicalPageSlugs,
+  getBeautySalonPage,
   getBeautySpaPage,
+  getDentistCosmeticPage,
   getDentistClinicalPage,
+  getHotelBoutiquePage,
   getHotelLuxuryPage,
   getRestaurantFineDiningNavigation,
   getRestaurantPage,
+  hotelBoutiqueContent,
+  hotelBoutiquePageSlugs,
   getTemplateById,
   hotelLuxuryContent,
   hotelLuxuryPageSlugs,
@@ -67,14 +79,17 @@ describe("template registry", () => {
     }
   });
 
-  it("marks the pilot and Batch 1 templates as complete", () => {
+  it("marks the pilot, Batch 1 and Batch 2 templates as complete", () => {
     const completedTemplates = templateRegistry
       .filter((template) => template.status === "complete")
       .map((template) => template.id);
 
     expect(completedTemplates).toEqual([
       "hotel-01-luxury",
+      "hotel-02-boutique",
       "dentist-01-clinical",
+      "dentist-02-premium-cosmetic",
+      "beauty-01-salon",
       "beauty-02-spa",
       "restaurant-01-fine-dining"
     ]);
@@ -91,6 +106,44 @@ describe("template registry", () => {
       "FAQ",
       "404"
     ]);
+  });
+});
+
+describe("batch two content", () => {
+  it("contains required page slugs and locale-ready form content", () => {
+    expect(hotelBoutiquePageSlugs).toContain("rooms/atelier-room");
+    expect(dentistCosmeticPageSlugs).toContain("treatments/digital-smile-design");
+    expect(beautySalonPageSlugs).toContain("services/copper-gloss-colour");
+
+    expect(hotelBoutiqueContent.booking.fields.map((field) => field.name)).toContain("arrival");
+    expect(dentistCosmeticContent.appointment.fields.map((field) => field.name)).toContain(
+      "consultation"
+    );
+    expect(beautySalonContent.booking.fields.map((field) => field.name)).toContain("service");
+
+    expect(dentistCosmeticContent.hero.safetyNote).toContain("clinician review");
+  });
+
+  it("derives Batch 2 paths and metadata from caller-provided base paths", () => {
+    expect(createHotelBoutiquePath("/boutique", "rooms/atelier-room")).toBe(
+      "/boutique/rooms/atelier-room"
+    );
+    expect(createDentistCosmeticPath("/cosmetic", "pricing-consultation")).toBe(
+      "/cosmetic/pricing-consultation"
+    );
+    expect(createBeautySalonPath("/salon", "services/copper-gloss-colour")).toBe(
+      "/salon/services/copper-gloss-colour"
+    );
+
+    expect(getHotelBoutiquePage("booking", "/boutique").seo).toEqual(
+      expect.objectContaining({ canonicalPath: "/boutique/booking", locale: "en" })
+    );
+    expect(getDentistCosmeticPage("pricing-consultation", "/cosmetic").seo).toEqual(
+      expect.objectContaining({ canonicalPath: "/cosmetic/pricing-consultation", locale: "en" })
+    );
+    expect(getBeautySalonPage("booking", "/salon").seo).toEqual(
+      expect.objectContaining({ canonicalPath: "/salon/booking", locale: "en" })
+    );
   });
 });
 
