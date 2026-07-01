@@ -927,6 +927,124 @@ Command verification:
 Status: Pass. No high-value code abstraction was available without reducing Batch 6 visual
 distinctiveness.
 
+## Phase Final Release Audit
+
+Date: 2026-07-01
+
+Scope:
+
+- Audit the full completed template factory after the Batch 6 checkpoint commit.
+- Confirmed 18 / 18 planned templates are complete.
+- Did not add templates, Sanity work, architecture expansion or redesign work.
+
+Browser preview:
+
+- Production preview target: `http://localhost:3004` from the latest `pnpm build`.
+- Viewports checked: 375px, 768px, 1024px, 1440px.
+- Real template preview routes: 181.
+- Total route-width checks: 764, including showcase and intentional 404 probes.
+- Interaction checks: 74 covering mobile navigation, desktop navigation, FAQ toggles and form
+  validation/filled-submit behavior.
+- Result: pass with no route failures, no hydration errors, no valid-route console errors, no
+  broken visible images and no horizontal overflow.
+- Corrected selector rerun passed for the three restaurant mobile navigation checks after the first
+  harness pass matched hidden desktop `Menu` links.
+
+Release scores:
+
+- Templates complete: 18 / 18.
+- Lowest score: 90 / 100.
+- High AI-generic risk remaining: None.
+
+Command verification:
+
+- `git status --short`: pass, final audit docs visible.
+- `git diff --stat`: pass.
+- `git diff --check`: pass.
+- `git diff --cached --stat`: pass.
+- `git diff --cached --check`: pass.
+- `pnpm install`: pass, already up to date.
+- `pnpm run --if-present format`: pass.
+- `pnpm lint`: pass.
+- `pnpm typecheck`: pass.
+- `pnpm test`: pass, 5 files / 30 tests.
+- `pnpm build`: pass, including 184 generated showcase pages.
+- `pnpm run --if-present e2e`: pass/no root script configured.
+
+Artifact:
+
+- Added `docs/qa/final-release-audit.md`.
+
+Status: Pass. The static premium template set is release-audit ready, with the final audit artifact
+left uncommitted for review.
+
+## Phase Final Release Hardening Pass
+
+Date: 2026-07-02
+
+Scope:
+
+- Execute the complete final release audit and hardening plan.
+- Do not build new templates.
+- Do not make Sanity mandatory.
+- Do not commit automatically.
+
+Browser preview:
+
+- In-app Browser was connected and attempted against `/templates/bar-01-cocktail/drinks`, but the
+  smoke check timed out.
+- Fallback used automated Chrome via Playwright against production preview
+  `http://localhost:3004`.
+- Viewports checked: 375px, 768px, 1024px, 1440px.
+- Route checks: 800.
+- Unique internal links checked: 165.
+- Interaction checks: 98.
+- Result: pass with no route failures, broken internal links, interaction failures, valid-route
+  console errors, hydration errors, broken visible images or horizontal overflow.
+
+Artifacts added:
+
+- `README.md`
+- `docs/template-specs/template-index.md`
+- `docs/template-specs/customization-guide.md`
+- `docs/template-specs/deployment-guide.md`
+- `docs/template-specs/client-build-guide.md`
+- `docs/qa/final-template-inventory.md`
+- `docs/qa/final-route-audit.md`
+- `docs/qa/final-browser-preview-audit.md`
+- `docs/qa/final-design-quality-audit.md`
+- `docs/qa/final-category-distinction-audit.md`
+- `docs/qa/final-content-copy-audit.md`
+- `docs/qa/final-i18n-readiness-audit.md`
+- `docs/qa/final-sanity-readiness-audit.md`
+- `docs/qa/final-accessibility-audit.md`
+- `docs/qa/final-seo-audit.md`
+- `docs/qa/final-performance-build-audit.md`
+- `docs/qa/final-refactor-report.md`
+- `docs/qa/manual-visual-checklist.md`
+
+Command verification:
+
+- `git status --short`: pass, intended final audit files visible.
+- `git diff --stat`: pass.
+- `git diff --check`: pass.
+- `git diff --cached --stat`: pass.
+- `git diff --cached --check`: pass.
+- `pnpm install`: pass, already up to date.
+- `pnpm run --if-present format`: pass.
+- `pnpm lint`: pass.
+- `pnpm typecheck`: pass.
+- `pnpm test`: pass, 5 files / 30 tests.
+- `pnpm build`: pass, including 184 generated showcase pages.
+- `pnpm run --if-present e2e`: pass/no root script configured.
+- `pnpm run --if-present i18n:check`: pass/no root script configured.
+- `pnpm run --if-present test:visual`: pass/no root script configured.
+- `pnpm run --if-present audit:templates`: pass/no root script configured.
+- `pnpm run --if-present check`: pass/no root script configured.
+
+Status: Release Candidate Pass. Documentation hardening, browser audit and final verification all
+passed. No commit was created automatically.
+
 ## Phase Batch 5 Implementation
 
 Date: 2026-07-01
