@@ -49,6 +49,9 @@ type StaticTemplateSeed = {
   reservation?: StaticFormContent;
   booking?: StaticFormContent;
   appointment?: StaticFormContent;
+  newsletter?: StaticFormContent;
+  inquiry?: StaticFormContent;
+  contact?: StaticFormContent;
   rooms?: readonly RoomContent[];
   treatments?: readonly TreatmentContent[];
   team?: readonly PractitionerContent[];
@@ -252,7 +255,10 @@ export function createStaticContentSource(templates: readonly StaticTemplateSeed
       return [
         normalizeForm("reservation", selectTemplate(context)?.reservation),
         normalizeForm("booking", selectTemplate(context)?.booking),
-        normalizeForm("appointment", selectTemplate(context)?.appointment)
+        normalizeForm("appointment", selectTemplate(context)?.appointment),
+        normalizeForm("newsletter", selectTemplate(context)?.newsletter),
+        normalizeForm("inquiry", selectTemplate(context)?.inquiry),
+        normalizeForm("contact", selectTemplate(context)?.contact)
       ].filter((form): form is FormConfigContent => form !== null);
     },
     async getRooms(context) {

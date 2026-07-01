@@ -11,3 +11,11 @@ export {
   restaurantFineDiningTemplateConfig,
   type RestaurantFineDiningTemplateProps
 } from "./restaurant-01-fine-dining/preview";
+
+export {
+  RestaurantBistroTemplate,
+  getRestaurantBistroSeo,
+  isRestaurantBistroSlug,
+  restaurantBistroTemplateConfig,
+  type RestaurantBistroTemplateProps
+} from "./restaurant-02-bistro/preview";

@@ -13,17 +13,23 @@ import {
   createDentistClinicalPath,
   createHotelBoutiquePath,
   createHotelLuxuryPath,
+  createRestaurantBistroPath,
   createRestaurantFineDiningPath,
+  createShopFashionPath,
+  createShopLifestylePath,
   dentistCosmeticContent,
   dentistCosmeticPageSlugs,
   dentistClinicalContent,
   dentistClinicalPageSlugs,
+  getRestaurantBistroPage,
   getBeautySalonPage,
   getBeautySpaPage,
   getDentistCosmeticPage,
   getDentistClinicalPage,
   getHotelBoutiquePage,
   getHotelLuxuryPage,
+  getShopFashionPage,
+  getShopLifestylePage,
   getRestaurantFineDiningNavigation,
   getRestaurantPage,
   hotelBoutiqueContent,
@@ -31,9 +37,15 @@ import {
   getTemplateById,
   hotelLuxuryContent,
   hotelLuxuryPageSlugs,
+  restaurantBistroContent,
+  restaurantBistroPageSlugs,
   restaurantFineDiningContent,
   restaurantFineDiningPageSlugs,
   resolveTemplatePage,
+  shopFashionContent,
+  shopFashionPageSlugs,
+  shopLifestyleContent,
+  shopLifestylePageSlugs,
   templateRegistry,
   type RoutableTemplatePage
 } from "./index";
@@ -79,7 +91,7 @@ describe("template registry", () => {
     }
   });
 
-  it("marks the pilot, Batch 1 and Batch 2 templates as complete", () => {
+  it("marks the pilot, Batch 1, Batch 2 and Batch 3 templates as complete", () => {
     const completedTemplates = templateRegistry
       .filter((template) => template.status === "complete")
       .map((template) => template.id);
@@ -91,7 +103,10 @@ describe("template registry", () => {
       "dentist-02-premium-cosmetic",
       "beauty-01-salon",
       "beauty-02-spa",
-      "restaurant-01-fine-dining"
+      "restaurant-01-fine-dining",
+      "restaurant-02-bistro",
+      "shop-01-fashion",
+      "shop-02-lifestyle"
     ]);
 
     expect(getTemplateById("restaurant-01-fine-dining").requiredPages).toEqual([
@@ -106,6 +121,50 @@ describe("template registry", () => {
       "FAQ",
       "404"
     ]);
+  });
+});
+
+describe("batch three content", () => {
+  it("contains required shop and bistro page slugs with content-driven conversion forms", () => {
+    expect(shopFashionPageSlugs).toContain("products/linen-column-coat");
+    expect(shopLifestylePageSlugs).toContain("products/stoneware-breakfast-set");
+    expect(restaurantBistroPageSlugs).toContain("reservations");
+
+    expect(shopFashionContent.products.map((product) => product.name)).toContain(
+      "Linen Column Coat"
+    );
+    expect(shopLifestyleContent.collections.map((collection) => collection.name)).toContain(
+      "Morning Table"
+    );
+    expect(restaurantBistroContent.reservation.fields.map((field) => field.name)).toContain(
+      "partySize"
+    );
+
+    expect(shopFashionContent.newsletter.fields.map((field) => field.name)).toEqual([
+      "email",
+      "interest"
+    ]);
+  });
+
+  it("derives Batch 3 paths and metadata from caller-provided base paths", () => {
+    expect(createShopFashionPath("/fashion", "products/linen-column-coat")).toBe(
+      "/fashion/products/linen-column-coat"
+    );
+    expect(createShopLifestylePath("/home-shop", "gift-guide")).toBe("/home-shop/gift-guide");
+    expect(createRestaurantBistroPath("/bistro", "reservations")).toBe("/bistro/reservations");
+
+    expect(getShopFashionPage("cart-preview", "/fashion").seo).toEqual(
+      expect.objectContaining({ canonicalPath: "/fashion/cart-preview", locale: "en" })
+    );
+    expect(getShopLifestylePage("products/stoneware-breakfast-set", "/home-shop").seo).toEqual(
+      expect.objectContaining({
+        canonicalPath: "/home-shop/products/stoneware-breakfast-set",
+        locale: "en"
+      })
+    );
+    expect(getRestaurantBistroPage("menu", "/bistro").seo).toEqual(
+      expect.objectContaining({ canonicalPath: "/bistro/menu", locale: "en" })
+    );
   });
 });
 

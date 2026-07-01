@@ -6,6 +6,7 @@ import {
 } from "./routing";
 import { beautySpaContent, dentistClinicalContent, hotelLuxuryContent } from "./batch-one";
 import { beautySalonContent, dentistCosmeticContent, hotelBoutiqueContent } from "./batch-two";
+import { restaurantBistroContent, shopFashionContent, shopLifestyleContent } from "./batch-three";
 import { createStaticContentSource } from "./static-source";
 
 export type TemplateCategorySlug =
@@ -572,8 +573,8 @@ export const templateRegistry = [
     visualMood: "Warm, inviting, editorial, neighborhood-focused",
     primaryCta: "Reserve table",
     secondaryCta: "View menu",
-    previewHref: notStartedHref("restaurant-02-bistro"),
-    status: "not-started",
+    previewHref: "/templates/restaurant-02-bistro",
+    status: "complete",
     requiredPages: [
       "Home",
       "Menu",
@@ -720,8 +721,8 @@ export const templateRegistry = [
     visualMood: "Editorial, stylish, minimal, high-fashion",
     primaryCta: "Shop collection",
     secondaryCta: "View lookbook",
-    previewHref: notStartedHref("shop-01-fashion"),
-    status: "not-started",
+    previewHref: "/templates/shop-01-fashion",
+    status: "complete",
     requiredPages: [
       "Home",
       "Collection",
@@ -750,8 +751,8 @@ export const templateRegistry = [
     visualMood: "Warm, tactile, curated, calm, premium",
     primaryCta: "Shop new arrivals",
     secondaryCta: "View gift guide",
-    previewHref: notStartedHref("shop-02-lifestyle"),
-    status: "not-started",
+    previewHref: "/templates/shop-02-lifestyle",
+    status: "complete",
     requiredPages: [
       "Home",
       "Categories",
@@ -1216,12 +1217,15 @@ export function getRestaurantPage(
 
 export const staticContentSource = createStaticContentSource([
   restaurantFineDiningContent,
+  restaurantBistroContent,
   hotelLuxuryContent,
   hotelBoutiqueContent,
   beautySpaContent,
   beautySalonContent,
   dentistClinicalContent,
-  dentistCosmeticContent
+  dentistCosmeticContent,
+  shopFashionContent,
+  shopLifestyleContent
 ]);
 
 export * from "./content-source";
@@ -1230,3 +1234,4 @@ export * from "./routing";
 export { createStaticContentSource } from "./static-source";
 export * from "./batch-one";
 export * from "./batch-two";
+export * from "./batch-three";

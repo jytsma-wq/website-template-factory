@@ -71,6 +71,9 @@ importers:
       '@website-template-factory/template-restaurant':
         specifier: workspace:*
         version: link:../../templates/restaurant
+      '@website-template-factory/template-shop':
+        specifier: workspace:*
+        version: link:../../templates/shop
       '@website-template-factory/tokens':
         specifier: workspace:*
         version: link:../../packages/tokens
@@ -180,7 +183,23 @@ importers:
         specifier: latest
         version: 19.2.7
 
-  templates/shop: {}
+  templates/shop:
+    dependencies:
+      '@website-template-factory/content':
+        specifier: workspace:*
+        version: link:../../packages/content
+      '@website-template-factory/tokens':
+        specifier: workspace:*
+        version: link:../../packages/tokens
+      '@website-template-factory/ui':
+        specifier: workspace:*
+        version: link:../../packages/ui
+      next:
+        specifier: latest
+        version: 16.2.9(@babel/core@7.29.7)(react-dom@19.2.7(react@19.2.7))(react@19.2.7)
+      react:
+        specifier: latest
+        version: 19.2.7
 
 packages:
 

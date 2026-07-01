@@ -787,3 +787,164 @@ Final command verification before commit:
 - `pnpm test`: pass, 5 files / 22 tests.
 - `pnpm build`: pass, including 85 generated showcase pages.
 - `pnpm run --if-present e2e`: pass/no root script configured.
+
+## Phase Batch 2 Checkpoint Commit
+
+Date: 2026-07-01
+
+Scope:
+
+- Create the checkpoint commit after Batch 2 acceptance and refactor gates passed.
+- Do not start Batch 3 during the commit task.
+
+Result:
+
+- Commit created: `398a340` (`Add Batch 2 templates and Sanity integration`).
+- Working tree was clean immediately after the commit.
+
+## Phase Batch 3 Build
+
+Date: 2026-07-01
+
+Scope:
+
+- Build only:
+  - `shop-01-fashion`
+  - `shop-02-lifestyle`
+  - `restaurant-02-bistro`
+- Keep static content as default and preserve optional Sanity compatibility.
+- Do not start Batch 4.
+- Do not commit Batch 3 automatically.
+
+Implementation:
+
+- Added typed Batch 3 content in `packages/content/src/batch-three.ts`.
+- Registered the three Batch 3 templates as complete in the template registry.
+- Extended static content form normalization for newsletter and inquiry-style forms.
+- Added shop template renderers in `templates/shop`.
+- Added the bistro renderer in `templates/restaurant`.
+- Wired the showcase route to render the three new templates through the thin preview shell.
+- Added original local hero PNG assets for the two shop templates and bistro template.
+- Added Batch 3 QA audit and scorecard documents.
+
+Scores:
+
+- `shop-01-fashion`: 92 / 100, Premium, AI-generic risk Low.
+- `shop-02-lifestyle`: 91 / 100, Premium, AI-generic risk Low.
+- `restaurant-02-bistro`: 92 / 100, Premium, AI-generic risk Low.
+
+Browser preview:
+
+- In-app Browser connection was attempted first, but the browser API timed out on basic selected-tab reads.
+- Fallback used automated Chrome against the same local preview surface.
+- Production preview target: `http://localhost:3003`.
+- Viewports checked: 375px, 768px, 1024px, 1440px.
+- Route matrix: 120 route-width checks across all Batch 3 routes, including 404 routes.
+- Interaction and regression checks: 27 checks covering showcase links, mobile navigation, desktop
+  navigation, FAQ, form validation, form success state, and existing completed-template home routes.
+- Result: pass with no console errors, hydration errors, broken images, horizontal overflow, or route failures.
+
+Browser screenshot artifacts:
+
+- `docs/qa/screenshots/batch-3/shop-01-fashion-desktop.png`
+- `docs/qa/screenshots/batch-3/shop-01-fashion-mobile.png`
+- `docs/qa/screenshots/batch-3/shop-02-lifestyle-desktop.png`
+- `docs/qa/screenshots/batch-3/shop-02-lifestyle-mobile.png`
+- `docs/qa/screenshots/batch-3/restaurant-02-bistro-desktop.png`
+- `docs/qa/screenshots/batch-3/restaurant-02-bistro-mobile.png`
+
+Command verification:
+
+- `git status --short`: pass, intended Batch 3 files visible before staging.
+- `git diff --stat`: pass.
+- `git diff --check`: pass, line-ending warnings only.
+- `git diff --cached --stat`: pass, no staged diff before final Batch 3 staging.
+- `git diff --cached --check`: pass.
+- `pnpm install`: pass, already up to date.
+- `pnpm run --if-present format`: pass.
+- `pnpm lint`: pass.
+- `pnpm typecheck`: pass.
+- `pnpm test`: pass, 5 files / 24 tests.
+- `pnpm build`: pass, including 109 generated showcase pages.
+- `pnpm run --if-present e2e`: pass/no root script configured.
+
+Status: Pass for Batch 3 implementation and QA. Batch 3 is intentionally left uncommitted for review.
+
+## Phase Batch 3 Acceptance Gate
+
+Date: 2026-07-01
+
+Scope:
+
+- Prove Batch 3 is stable before refactor and commit.
+- Completed templates checked:
+  - `shop-01-fashion`
+  - `shop-02-lifestyle`
+  - `restaurant-02-bistro`
+
+Browser preview:
+
+- In-app Browser documentation loaded, but selected-tab reads timed out.
+- Fallback used automated Chrome against production preview target `http://localhost:3003`.
+- Viewports checked: 375px, 768px, 1024px, 1440px.
+- Browser matrix: 120 route-width checks across Batch 3 routes and 404 routes.
+- Interaction/regression checks: 27 checks covering showcase links, mobile navigation, desktop
+  navigation, FAQ, form validation, form success state, and existing completed-template home routes.
+- Result: pass with no console errors, hydration errors, broken images, horizontal overflow, or route failures.
+
+Scores:
+
+- `shop-01-fashion`: 92 / 100, Premium, AI-generic risk Low.
+- `shop-02-lifestyle`: 91 / 100, Premium, AI-generic risk Low.
+- `restaurant-02-bistro`: 92 / 100, Premium, AI-generic risk Low.
+
+Artifacts:
+
+- Added `docs/qa/batch-3-acceptance-gate.md`.
+
+Status: Pass. No High AI-generic risk remains.
+
+## Phase Batch 3 Refactor
+
+Date: 2026-07-01
+
+Scope:
+
+- Refactor high-value duplication after the Batch 3 acceptance gate.
+- Preserve visual uniqueness and avoid generic shop abstractions.
+
+Refactored:
+
+- Added `ShopNewsletterPanel` in `templates/shop/src/shared/shop-newsletter-panel.tsx`.
+- Replaced duplicated newsletter form wiring in:
+  - `templates/shop/src/shop-01-fashion/preview.tsx`
+  - `templates/shop/src/shop-02-lifestyle/preview.tsx`
+
+Intentionally not refactored:
+
+- Unique hero compositions.
+- Product card designs.
+- Product detail layouts.
+- Cart-preview copy and commerce caveats.
+- Fashion lookbook sections.
+- Lifestyle category, collection and gift-guide sections.
+- Bistro menu, events, specials, gallery, reservation and contact sections.
+
+Browser preview:
+
+- Target: `http://localhost:3003`.
+- Focused post-refactor checks: 8 checks.
+- Routes checked:
+  - `/templates/shop-01-fashion`
+  - `/templates/shop-01-fashion/contact`
+  - `/templates/shop-02-lifestyle`
+  - `/templates/shop-02-lifestyle/contact`
+- Viewports checked: 375px, 1024px, 1440px.
+- Result: pass with no horizontal overflow, no console errors, mobile navigation still working, and
+  newsletter validation/success states still working.
+
+Artifacts:
+
+- Added `docs/qa/batch-3-refactor-report.md`.
+
+Status: Pass. Template scores remain at least 88/100 and AI-generic risk remains Low.

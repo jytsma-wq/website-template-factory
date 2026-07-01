@@ -7,7 +7,10 @@ import {
   type DentistClinicalPageSlug,
   type HotelBoutiquePageSlug,
   type HotelLuxuryPageSlug,
+  type RestaurantBistroPageSlug,
   type RestaurantPageSlug,
+  type ShopFashionPageSlug,
+  type ShopLifestylePageSlug,
   type TemplateId
 } from "@website-template-factory/content";
 import {
@@ -41,11 +44,25 @@ import {
   isHotelLuxurySlug
 } from "@website-template-factory/template-hotel";
 import {
+  RestaurantBistroTemplate,
   RestaurantFineDiningTemplate,
+  getRestaurantBistroSeo,
   getRestaurantFineDiningSeo,
+  isRestaurantBistroSlug,
   isRestaurantFineDiningSlug,
+  restaurantBistroTemplateConfig,
   restaurantFineDiningTemplateConfig
 } from "@website-template-factory/template-restaurant";
+import {
+  ShopFashionTemplate,
+  ShopLifestyleTemplate,
+  getShopFashionSeo,
+  getShopLifestyleSeo,
+  isShopFashionSlug,
+  isShopLifestyleSlug,
+  shopFashionTemplateConfig,
+  shopLifestyleTemplateConfig
+} from "@website-template-factory/template-shop";
 import { Badge, Container, createSeoMetadata, type SEOInput } from "@website-template-factory/ui";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -194,6 +211,57 @@ const completedTemplateRoutes = [
         slug={slug as RestaurantPageSlug}
         basePath={restaurantFineDiningTemplateConfig.defaultBasePath}
         heroImageSrc={restaurantFineDiningTemplateConfig.defaultHeroImage}
+      />
+    )
+  },
+  {
+    id: restaurantBistroTemplateConfig.id,
+    pageSlugs: restaurantBistroTemplateConfig.pageSlugs,
+    isSlug: isRestaurantBistroSlug,
+    notFoundSeo: {
+      title: "Bistro page not found",
+      description: "Missing route for the neighborhood bistro template."
+    },
+    getSeo: (slug) => getRestaurantBistroSeo(slug as RestaurantBistroPageSlug),
+    render: (slug) => (
+      <RestaurantBistroTemplate
+        slug={slug as RestaurantBistroPageSlug}
+        basePath={restaurantBistroTemplateConfig.defaultBasePath}
+        heroImageSrc={restaurantBistroTemplateConfig.defaultHeroImage}
+      />
+    )
+  },
+  {
+    id: shopFashionTemplateConfig.id,
+    pageSlugs: shopFashionTemplateConfig.pageSlugs,
+    isSlug: isShopFashionSlug,
+    notFoundSeo: {
+      title: "Fashion shop page not found",
+      description: "Missing route for the editorial fashion shop template."
+    },
+    getSeo: (slug) => getShopFashionSeo(slug as ShopFashionPageSlug),
+    render: (slug) => (
+      <ShopFashionTemplate
+        slug={slug as ShopFashionPageSlug}
+        basePath={shopFashionTemplateConfig.defaultBasePath}
+        heroImageSrc={shopFashionTemplateConfig.defaultHeroImage}
+      />
+    )
+  },
+  {
+    id: shopLifestyleTemplateConfig.id,
+    pageSlugs: shopLifestyleTemplateConfig.pageSlugs,
+    isSlug: isShopLifestyleSlug,
+    notFoundSeo: {
+      title: "Lifestyle shop page not found",
+      description: "Missing route for the lifestyle shop template."
+    },
+    getSeo: (slug) => getShopLifestyleSeo(slug as ShopLifestylePageSlug),
+    render: (slug) => (
+      <ShopLifestyleTemplate
+        slug={slug as ShopLifestylePageSlug}
+        basePath={shopLifestyleTemplateConfig.defaultBasePath}
+        heroImageSrc={shopLifestyleTemplateConfig.defaultHeroImage}
       />
     )
   }

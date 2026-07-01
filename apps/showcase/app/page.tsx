@@ -114,8 +114,8 @@ export default function HomePage() {
                 </div>
               </dl>
               <p className="mt-4 text-sm leading-6 text-slate-400">
-                Completed previews are live for the restaurant pilot and Batch 1. Remaining preview
-                routes show clear placeholders until their templates are built.
+                Completed previews are live for the restaurant pilot, Batch 1, Batch 2 and Batch 3.
+                Remaining preview routes show clear placeholders until their templates are built.
               </p>
             </div>
           </Container>

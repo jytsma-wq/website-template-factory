@@ -16,6 +16,7 @@
     "@website-template-factory/template-dentist": "workspace:*",
     "@website-template-factory/template-hotel": "workspace:*",
     "@website-template-factory/template-restaurant": "workspace:*",
+    "@website-template-factory/template-shop": "workspace:*",
     "@website-template-factory/tokens": "workspace:*",
     "@website-template-factory/ui": "workspace:*",
     "next": "latest",
