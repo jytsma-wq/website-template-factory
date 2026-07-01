@@ -1,3 +1,10 @@
+import {
+  createTemplateNavigation,
+  createTemplatePath,
+  resolveTemplatePage,
+  type RoutableTemplatePage
+} from "./routing";
+
 export type TemplateCategorySlug =
   "hotel" | "dentist" | "beauty-salon" | "restaurant" | "bar" | "shop";
 
@@ -64,13 +71,7 @@ export type RestaurantPageSlug =
   | "contact"
   | "faq";
 
-export type RestaurantPage = {
-  slug: RestaurantPageSlug;
-  title: string;
-  navLabel: string;
-  intro: string;
-  seo: SeoContent;
-};
+export type RestaurantPage = RoutableTemplatePage<RestaurantPageSlug>;
 
 export type RestaurantFineDiningContent = {
   id: "restaurant-01-fine-dining";
@@ -225,8 +226,8 @@ export const templateRegistry = [
     visualMood: "Quiet, spacious, editorial, high-end",
     primaryCta: "Book a stay",
     secondaryCta: "Explore suites",
-    previewHref: notStartedHref("hotel-01-luxury"),
-    status: "not-started",
+    previewHref: "/templates/hotel-01-luxury",
+    status: "complete",
     requiredPages: [
       "Home",
       "Rooms",
@@ -241,7 +242,21 @@ export const templateRegistry = [
       "FAQ",
       "404"
     ],
-    requiredComponents: ["Booking panel", "Room cards", "Amenity matrix", "Gallery", "FAQ"]
+    requiredComponents: [
+      "Luxury hotel hero",
+      "Room cards",
+      "Room detail layout",
+      "Amenities grid",
+      "Booking CTA",
+      "Spa teaser",
+      "Dining teaser",
+      "Concierge/service section",
+      "Guest reviews",
+      "Gallery",
+      "Location block",
+      "Booking inquiry form",
+      "Footer"
+    ]
   },
   {
     id: "hotel-02-boutique",
@@ -315,8 +330,8 @@ export const templateRegistry = [
     visualMood: "Clean, bright, clinical, calm, professional",
     primaryCta: "Book appointment",
     secondaryCta: "Call emergency care",
-    previewHref: notStartedHref("dentist-01-clinical"),
-    status: "not-started",
+    previewHref: "/templates/dentist-01-clinical",
+    status: "complete",
     requiredPages: [
       "Home",
       "Treatments",
@@ -331,11 +346,17 @@ export const templateRegistry = [
       "404"
     ],
     requiredComponents: [
-      "Appointment form",
+      "Clinical trust hero",
+      "Treatment grid",
+      "Dentist/team profiles",
+      "Insurance/trust badges",
+      "Hygiene/safety section",
       "Emergency CTA",
-      "Insurance strip",
-      "Doctor cards",
-      "FAQ"
+      "Review cards",
+      "Appointment form",
+      "Contact/location block",
+      "FAQ",
+      "Footer"
     ]
   },
   {
@@ -438,9 +459,9 @@ export const templateRegistry = [
     positioning: "Calm wellness spa focused on relaxation, rituals, massage and skincare.",
     visualMood: "Soft, serene, natural, slow, luxurious",
     primaryCta: "Reserve a treatment",
-    secondaryCta: "View memberships",
-    previewHref: notStartedHref("beauty-02-spa"),
-    status: "not-started",
+    secondaryCta: "Explore rituals",
+    previewHref: "/templates/beauty-02-spa",
+    status: "complete",
     requiredPages: [
       "Home",
       "Treatments",
@@ -456,11 +477,17 @@ export const templateRegistry = [
       "404"
     ],
     requiredComponents: [
+      "Calming spa hero",
       "Treatment cards",
-      "Ritual bundles",
-      "Membership cards",
+      "Ritual/package cards",
+      "Membership CTA",
+      "Gift card section",
+      "Gallery",
+      "Testimonials",
       "Booking form",
-      "FAQ"
+      "Opening hours",
+      "Location block",
+      "Footer"
     ]
   },
   {
@@ -1164,32 +1191,25 @@ export function createRestaurantFineDiningPath(
   basePath = restaurantFineDiningDefaultBasePath,
   slug: RestaurantPageSlug = ""
 ) {
-  return slug ? `${basePath}/${slug}` : basePath;
+  return createTemplatePath(basePath, slug);
 }
 
 export function getRestaurantFineDiningNavigation(basePath = restaurantFineDiningDefaultBasePath) {
-  return restaurantFineDiningContent.navigation.map((item) => ({
-    label: item.label,
-    href: createRestaurantFineDiningPath(basePath, item.slug)
-  }));
+  return createTemplateNavigation(basePath, restaurantFineDiningContent.navigation);
 }
 
 export function getRestaurantPage(
   slug: RestaurantPageSlug,
   basePath = restaurantFineDiningDefaultBasePath
 ): RestaurantPage {
-  const page = restaurantFineDiningContent.pages.find((item) => item.slug === slug);
-
-  if (!page) {
-    throw new Error(`Unknown restaurant page: ${slug}`);
-  }
-
-  return {
-    ...page,
-    seo: {
-      ...page.seo,
-      canonicalPath: createRestaurantFineDiningPath(basePath, slug),
-      locale: restaurantFineDiningContent.locale.defaultLocale
-    }
-  };
+  return resolveTemplatePage({
+    pages: restaurantFineDiningContent.pages,
+    slug,
+    basePath,
+    locale: restaurantFineDiningContent.locale.defaultLocale,
+    templateLabel: "restaurant"
+  });
 }
+
+export * from "./routing";
+export * from "./batch-one";

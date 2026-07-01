@@ -59,6 +59,15 @@ importers:
       '@website-template-factory/content':
         specifier: workspace:*
         version: link:../../packages/content
+      '@website-template-factory/template-beauty-salon':
+        specifier: workspace:*
+        version: link:../../templates/beauty-salon
+      '@website-template-factory/template-dentist':
+        specifier: workspace:*
+        version: link:../../templates/dentist
+      '@website-template-factory/template-hotel':
+        specifier: workspace:*
+        version: link:../../templates/hotel
       '@website-template-factory/template-restaurant':
         specifier: workspace:*
         version: link:../../templates/restaurant
@@ -90,11 +99,59 @@ importers:
 
   templates/bar: {}
 
-  templates/beauty-salon: {}
+  templates/beauty-salon:
+    dependencies:
+      '@website-template-factory/content':
+        specifier: workspace:*
+        version: link:../../packages/content
+      '@website-template-factory/tokens':
+        specifier: workspace:*
+        version: link:../../packages/tokens
+      '@website-template-factory/ui':
+        specifier: workspace:*
+        version: link:../../packages/ui
+      next:
+        specifier: latest
+        version: 16.2.9(@babel/core@7.29.7)(react-dom@19.2.7(react@19.2.7))(react@19.2.7)
+      react:
+        specifier: latest
+        version: 19.2.7
 
-  templates/dentist: {}
+  templates/dentist:
+    dependencies:
+      '@website-template-factory/content':
+        specifier: workspace:*
+        version: link:../../packages/content
+      '@website-template-factory/tokens':
+        specifier: workspace:*
+        version: link:../../packages/tokens
+      '@website-template-factory/ui':
+        specifier: workspace:*
+        version: link:../../packages/ui
+      next:
+        specifier: latest
+        version: 16.2.9(@babel/core@7.29.7)(react-dom@19.2.7(react@19.2.7))(react@19.2.7)
+      react:
+        specifier: latest
+        version: 19.2.7
 
-  templates/hotel: {}
+  templates/hotel:
+    dependencies:
+      '@website-template-factory/content':
+        specifier: workspace:*
+        version: link:../../packages/content
+      '@website-template-factory/tokens':
+        specifier: workspace:*
+        version: link:../../packages/tokens
+      '@website-template-factory/ui':
+        specifier: workspace:*
+        version: link:../../packages/ui
+      next:
+        specifier: latest
+        version: 16.2.9(@babel/core@7.29.7)(react-dom@19.2.7(react@19.2.7))(react@19.2.7)
+      react:
+        specifier: latest
+        version: 19.2.7
 
   templates/restaurant:
     dependencies:

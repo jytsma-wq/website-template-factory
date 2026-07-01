@@ -3,3 +3,11 @@ export const templateFamily = {
   plannedTemplates: 3,
   status: "planned"
 } as const;
+
+export {
+  DentistClinicalTemplate,
+  dentistClinicalTemplateConfig,
+  getDentistClinicalSeo,
+  isDentistClinicalSlug,
+  type DentistClinicalTemplateProps
+} from "./dentist-01-clinical/preview";

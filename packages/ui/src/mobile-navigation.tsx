@@ -12,14 +12,22 @@ export type NavigationItem = {
 type MobileNavigationProps = {
   items: readonly NavigationItem[];
   cta?: NavigationItem | undefined;
+  menuLabel?: string | undefined;
+  closeLabel?: string | undefined;
   className?: string;
 };
 
-export function MobileNavigation({ items, cta, className }: MobileNavigationProps) {
+export function MobileNavigation({
+  items,
+  cta,
+  menuLabel = "Menu",
+  closeLabel = "Close",
+  className
+}: MobileNavigationProps) {
   const [open, setOpen] = useState(false);
 
   return (
-    <div className={cx("md:hidden", className)}>
+    <div className={cx("lg:hidden", className)}>
       <button
         type="button"
         className="inline-flex min-h-11 items-center justify-center border border-current px-4 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-[var(--wtf-color-accent,#2563eb)] focus:ring-offset-2"
@@ -27,7 +35,7 @@ export function MobileNavigation({ items, cta, className }: MobileNavigationProp
         aria-controls="mobile-navigation"
         onClick={() => setOpen((value) => !value)}
       >
-        {open ? "Close" : "Menu"}
+        {open ? closeLabel : menuLabel}
       </button>
 
       {open ? (

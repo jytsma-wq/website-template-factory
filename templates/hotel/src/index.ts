@@ -3,3 +3,11 @@ export const templateFamily = {
   plannedTemplates: 3,
   status: "planned"
 } as const;
+
+export {
+  HotelLuxuryTemplate,
+  getHotelLuxurySeo,
+  hotelLuxuryTemplateConfig,
+  isHotelLuxurySlug,
+  type HotelLuxuryTemplateProps
+} from "./hotel-01-luxury/preview";

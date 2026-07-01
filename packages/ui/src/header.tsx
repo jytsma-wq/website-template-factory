@@ -10,10 +10,20 @@ type HeaderProps = {
   homeHref: string;
   items: readonly NavigationItem[];
   cta?: NavigationItem;
+  mobileMenuLabel?: string;
+  mobileCloseLabel?: string;
   className?: string;
 };
 
-export function Header({ brand, homeHref, items, cta, className }: HeaderProps) {
+export function Header({
+  brand,
+  homeHref,
+  items,
+  cta,
+  mobileMenuLabel,
+  mobileCloseLabel,
+  className
+}: HeaderProps) {
   return (
     <header
       className={cx(
@@ -28,7 +38,7 @@ export function Header({ brand, homeHref, items, cta, className }: HeaderProps) 
         >
           {brand}
         </a>
-        <nav aria-label="Primary navigation" className="hidden items-center gap-5 md:flex">
+        <nav aria-label="Primary navigation" className="hidden items-center gap-5 lg:flex">
           {items.map((item) => (
             <a
               key={item.href}
@@ -39,14 +49,19 @@ export function Header({ brand, homeHref, items, cta, className }: HeaderProps) 
             </a>
           ))}
         </nav>
-        <div className="hidden md:block">
+        <div className="hidden lg:block">
           {cta ? (
             <Button href={cta.href} className="rounded-none">
               {cta.label}
             </Button>
           ) : null}
         </div>
-        <MobileNavigation items={items} cta={cta} />
+        <MobileNavigation
+          items={items}
+          cta={cta}
+          menuLabel={mobileMenuLabel}
+          closeLabel={mobileCloseLabel}
+        />
       </Container>
     </header>
   );

@@ -1,13 +1,40 @@
-import { getTemplateById, templateIds, type TemplateId } from "@website-template-factory/content";
+import {
+  getTemplateById,
+  templateIds,
+  type BeautySpaPageSlug,
+  type DentistClinicalPageSlug,
+  type HotelLuxuryPageSlug,
+  type RestaurantPageSlug,
+  type TemplateId
+} from "@website-template-factory/content";
+import {
+  BeautySpaTemplate,
+  beautySpaTemplateConfig,
+  getBeautySpaSeo,
+  isBeautySpaSlug
+} from "@website-template-factory/template-beauty-salon";
+import {
+  DentistClinicalTemplate,
+  dentistClinicalTemplateConfig,
+  getDentistClinicalSeo,
+  isDentistClinicalSlug
+} from "@website-template-factory/template-dentist";
+import {
+  HotelLuxuryTemplate,
+  getHotelLuxurySeo,
+  hotelLuxuryTemplateConfig,
+  isHotelLuxurySlug
+} from "@website-template-factory/template-hotel";
 import {
   RestaurantFineDiningTemplate,
   getRestaurantFineDiningSeo,
   isRestaurantFineDiningSlug,
   restaurantFineDiningTemplateConfig
 } from "@website-template-factory/template-restaurant";
-import { Badge, Container, createSeoMetadata } from "@website-template-factory/ui";
+import { Badge, Container, createSeoMetadata, type SEOInput } from "@website-template-factory/ui";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import type { ReactNode } from "react";
 
 type PageParams = {
   templateId: string;
@@ -26,32 +53,124 @@ function getSlug(parts?: string[]) {
   return parts?.join("/") ?? "";
 }
 
+type CompletedTemplateRoute = {
+  id: TemplateId;
+  pageSlugs: readonly string[];
+  isSlug: (slug: string) => boolean;
+  notFoundSeo: Pick<SEOInput, "title" | "description">;
+  getSeo: (slug: string) => SEOInput;
+  render: (slug: string) => ReactNode;
+};
+
+const completedTemplateRoutes = [
+  {
+    id: hotelLuxuryTemplateConfig.id,
+    pageSlugs: hotelLuxuryTemplateConfig.pageSlugs,
+    isSlug: isHotelLuxurySlug,
+    notFoundSeo: {
+      title: "Hotel page not found",
+      description: "Missing route for the hotel luxury template."
+    },
+    getSeo: (slug) => getHotelLuxurySeo(slug as HotelLuxuryPageSlug),
+    render: (slug) => (
+      <HotelLuxuryTemplate
+        slug={slug as HotelLuxuryPageSlug}
+        basePath={hotelLuxuryTemplateConfig.defaultBasePath}
+        heroImageSrc={hotelLuxuryTemplateConfig.defaultHeroImage}
+      />
+    )
+  },
+  {
+    id: beautySpaTemplateConfig.id,
+    pageSlugs: beautySpaTemplateConfig.pageSlugs,
+    isSlug: isBeautySpaSlug,
+    notFoundSeo: {
+      title: "Spa page not found",
+      description: "Missing route for the wellness spa template."
+    },
+    getSeo: (slug) => getBeautySpaSeo(slug as BeautySpaPageSlug),
+    render: (slug) => (
+      <BeautySpaTemplate
+        slug={slug as BeautySpaPageSlug}
+        basePath={beautySpaTemplateConfig.defaultBasePath}
+        heroImageSrc={beautySpaTemplateConfig.defaultHeroImage}
+      />
+    )
+  },
+  {
+    id: dentistClinicalTemplateConfig.id,
+    pageSlugs: dentistClinicalTemplateConfig.pageSlugs,
+    isSlug: isDentistClinicalSlug,
+    notFoundSeo: {
+      title: "Dentist page not found",
+      description: "Missing route for the clinical dentist template."
+    },
+    getSeo: (slug) => getDentistClinicalSeo(slug as DentistClinicalPageSlug),
+    render: (slug) => (
+      <DentistClinicalTemplate
+        slug={slug as DentistClinicalPageSlug}
+        basePath={dentistClinicalTemplateConfig.defaultBasePath}
+        heroImageSrc={dentistClinicalTemplateConfig.defaultHeroImage}
+      />
+    )
+  },
+  {
+    id: restaurantFineDiningTemplateConfig.id,
+    pageSlugs: restaurantFineDiningTemplateConfig.pageSlugs,
+    isSlug: isRestaurantFineDiningSlug,
+    notFoundSeo: {
+      title: "Restaurant page not found",
+      description: "Missing route for the restaurant pilot template."
+    },
+    getSeo: (slug) => getRestaurantFineDiningSeo(slug as RestaurantPageSlug),
+    render: (slug) => (
+      <RestaurantFineDiningTemplate
+        slug={slug as RestaurantPageSlug}
+        basePath={restaurantFineDiningTemplateConfig.defaultBasePath}
+        heroImageSrc={restaurantFineDiningTemplateConfig.defaultHeroImage}
+      />
+    )
+  }
+] as const satisfies readonly CompletedTemplateRoute[];
+
+const completedTemplateRoutesById = new Map<string, CompletedTemplateRoute>(
+  completedTemplateRoutes.map((route) => [route.id, route])
+);
+
+function getCompletedTemplateRoute(templateId: string) {
+  return completedTemplateRoutesById.get(templateId);
+}
+
+function createStaticParamsForRoute(route: CompletedTemplateRoute) {
+  return route.pageSlugs
+    .filter((slug) => slug !== "")
+    .map((slug) => ({
+      templateId: route.id,
+      slug: slug.split("/")
+    }));
+}
+
 export function generateStaticParams() {
   return [
     ...templateIds.map((templateId) => ({ templateId, slug: [] })),
-    ...restaurantFineDiningTemplateConfig.pageSlugs
-      .filter((slug) => slug !== "")
-      .map((slug) => ({
-        templateId: restaurantFineDiningTemplateConfig.id,
-        slug: [slug]
-      }))
+    ...completedTemplateRoutes.flatMap(createStaticParamsForRoute)
   ];
 }
 
 export async function generateMetadata({ params }: PageProps) {
   const { templateId, slug } = await params;
+  const joinedSlug = getSlug(slug);
+  const completedRoute = getCompletedTemplateRoute(templateId);
 
-  if (templateId === restaurantFineDiningTemplateConfig.id) {
-    const joinedSlug = getSlug(slug);
-    if (!isRestaurantFineDiningSlug(joinedSlug)) {
+  if (completedRoute) {
+    if (!completedRoute.isSlug(joinedSlug)) {
       return createSeoMetadata({
-        title: "Restaurant page not found",
-        description: "Missing route for the restaurant pilot template.",
+        ...completedRoute.notFoundSeo,
         noIndex: true
       });
     }
 
-    return createSeoMetadata(getRestaurantFineDiningSeo(joinedSlug));
+    return createSeoMetadata(completedRoute.getSeo(joinedSlug));
   }
 
   if (!isTemplateId(templateId)) {
@@ -78,26 +197,22 @@ export default async function TemplateRoute({ params }: PageProps) {
     notFound();
   }
 
-  if (templateId !== restaurantFineDiningTemplateConfig.id) {
-    if (slug && slug.length > 0) {
+  const joinedSlug = getSlug(slug);
+  const completedRoute = getCompletedTemplateRoute(templateId);
+
+  if (completedRoute) {
+    if (!completedRoute.isSlug(joinedSlug)) {
       notFound();
     }
 
-    return <TemplatePlaceholder templateId={templateId} />;
+    return completedRoute.render(joinedSlug);
   }
 
-  const joinedSlug = getSlug(slug);
-  if (!isRestaurantFineDiningSlug(joinedSlug)) {
+  if (slug && slug.length > 0) {
     notFound();
   }
 
-  return (
-    <RestaurantFineDiningTemplate
-      slug={joinedSlug}
-      basePath={restaurantFineDiningTemplateConfig.defaultBasePath}
-      heroImageSrc={restaurantFineDiningTemplateConfig.defaultHeroImage}
-    />
-  );
+  return <TemplatePlaceholder templateId={templateId} />;
 }
 
 function TemplatePlaceholder({ templateId }: { templateId: TemplateId }) {

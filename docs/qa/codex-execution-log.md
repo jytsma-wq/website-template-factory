@@ -265,3 +265,285 @@ Remaining issues:
 - E2E is still not configured.
 - Multi-locale records are not populated yet; the architecture now supports them.
 - Batch 1 should not begin until this checkpoint is committed or accepted for review.
+
+## Phase Batch 1 - Hotel 01, Beauty 02, Dentist 01
+
+Date: 2026-07-01
+Scope: Build Batch 1 using `restaurant-01-fine-dining` as the proven quality baseline, without starting Batch 2.
+
+### Implementation
+
+- Added `hotel-01-luxury`, `beauty-02-spa`, and `dentist-01-clinical` as completed preview templates.
+- Added typed Batch 1 content, route slugs, SEO metadata, navigation helpers, locale readiness, and form validation copy in `packages/content`.
+- Added template renderers under their industry packages instead of placing template logic in the showcase app.
+- Updated the showcase dynamic preview route to delegate to completed hotel, spa, and dentist templates.
+- Added original generated concept and production hero assets for all three templates.
+- Extended shared UI support for serializable managed-form validation copy and tablet-safe mobile navigation.
+- Disabled the Next dev indicator for showcase QA captures.
+
+### Browser Preview Checks
+
+Browser preview target: `http://localhost:3001`
+
+Routes checked:
+
+- `/`
+- `/templates/hotel-01-luxury`
+- `/templates/hotel-01-luxury/rooms`
+- `/templates/hotel-01-luxury/rooms/signature-suite`
+- `/templates/hotel-01-luxury/dining`
+- `/templates/hotel-01-luxury/spa`
+- `/templates/hotel-01-luxury/experiences`
+- `/templates/hotel-01-luxury/gallery`
+- `/templates/hotel-01-luxury/offers`
+- `/templates/hotel-01-luxury/booking`
+- `/templates/hotel-01-luxury/contact`
+- `/templates/hotel-01-luxury/faq`
+- `/templates/hotel-01-luxury/not-a-real-page`
+- `/templates/beauty-02-spa`
+- `/templates/beauty-02-spa/treatments`
+- `/templates/beauty-02-spa/treatments/mineral-reset`
+- `/templates/beauty-02-spa/packages`
+- `/templates/beauty-02-spa/memberships`
+- `/templates/beauty-02-spa/about`
+- `/templates/beauty-02-spa/gallery`
+- `/templates/beauty-02-spa/gift-cards`
+- `/templates/beauty-02-spa/booking`
+- `/templates/beauty-02-spa/contact`
+- `/templates/beauty-02-spa/faq`
+- `/templates/beauty-02-spa/not-a-real-page`
+- `/templates/dentist-01-clinical`
+- `/templates/dentist-01-clinical/treatments`
+- `/templates/dentist-01-clinical/treatments/preventive-care`
+- `/templates/dentist-01-clinical/team`
+- `/templates/dentist-01-clinical/pricing-insurance`
+- `/templates/dentist-01-clinical/reviews`
+- `/templates/dentist-01-clinical/emergency-dental`
+- `/templates/dentist-01-clinical/appointment`
+- `/templates/dentist-01-clinical/contact`
+- `/templates/dentist-01-clinical/faq`
+- `/templates/dentist-01-clinical/not-a-real-page`
+
+Viewports checked:
+
+- 375px
+- 768px
+- 1024px
+- 1440px
+
+Manual and automated browser checks performed:
+
+- 128 route/viewport checks for Batch 1 completed templates
+- Desktop navigation
+- Mobile navigation
+- Responsive layout and horizontal overflow
+- Broken image checks
+- Dev overlay artifact checks
+- Hotel booking validation and local success state
+- Spa booking validation and local success state
+- Dentist appointment validation and local success state
+- FAQ accordion state
+- Template-specific not-found routes
+- Mobile hero contrast after visual screenshot review
+
+Findings:
+
+- All checked routes loaded.
+- No horizontal overflow was detected.
+- No broken images were detected.
+- No dev overlay artifacts remained after disabling showcase dev indicators.
+- Browser interaction checks passed after using keyboard input for native date/time controls.
+- The first spa mobile screenshot showed weak hero contrast; the overlay and text treatment were strengthened and rechecked.
+- Dev-mode Next 404 probes emitted internal performance-measure console messages; these were framework dev messages and not template route or hydration failures.
+
+### Scores
+
+- `hotel-01-luxury`: 92 / 100
+- `beauty-02-spa`: 90 / 100
+- `dentist-01-clinical`: 90 / 100
+
+Verdict: All Batch 1 templates pass the 88-point gate.
+
+AI-generic risk: Low for all Batch 1 templates.
+
+High AI-generic risk remaining: None.
+
+### QA Artifacts
+
+- Added `docs/qa/hotel-01-luxury-audit.md`.
+- Added `docs/qa/hotel-01-luxury-scorecard.md`.
+- Added `docs/qa/beauty-02-spa-audit.md`.
+- Added `docs/qa/beauty-02-spa-scorecard.md`.
+- Added `docs/qa/dentist-01-clinical-audit.md`.
+- Added `docs/qa/dentist-01-clinical-scorecard.md`.
+- Updated `docs/qa/design-quality-audit.md`.
+- Updated `docs/template-specs/template-matrix.md`.
+- Added QA screenshots under `docs/qa/screenshots/hotel-01-luxury/`, `docs/qa/screenshots/beauty-02-spa/`, and `docs/qa/screenshots/dentist-01-clinical/`.
+
+### Command Verification
+
+- `git status --short`: pass, working tree contains intended Batch 1 source/docs/assets
+- `git diff --stat`: pass
+- `git diff --check`: pass
+- `pnpm install`: pass
+- `pnpm run --if-present format`: pass
+- `pnpm lint`: pass
+- `pnpm typecheck`: pass
+- `pnpm test`: pass, 3 files / 10 tests
+- `pnpm build`: pass
+- `pnpm run --if-present e2e`: pass/no script configured
+
+Status: Pass
+
+Remaining issues:
+
+- E2E is still not configured.
+- Gallery routes still use designed placeholder compositions and should get more original image depth in future batches.
+- Batch 2 should not start until this Batch 1 work is reviewed or checkpointed.
+
+## Phase Batch 1 Acceptance Gate
+
+Date: 2026-07-01
+
+Scope:
+
+- Acceptance gate only; no Batch 2, Sanity, new template, architecture expansion, or commit.
+- Completed templates checked: `restaurant-01-fine-dining`, `hotel-01-luxury`, `beauty-02-spa`, `dentist-01-clinical`.
+- Showcase homepage, category filters, completed-template links, template routes, forms, FAQ accordions, navigation, gallery/interactive sections, 404 routes, architecture, language-neutral content structure, QA artifacts, duplication, visual distinction, AI-generic risk, and Git hygiene were reviewed.
+
+Browser preview target: `http://localhost:3001` using production `next start`.
+
+Scores:
+
+- `restaurant-01-fine-dining`: 93 / 100, premium, Low AI-generic risk
+- `hotel-01-luxury`: 92 / 100, premium, Low AI-generic risk
+- `beauty-02-spa`: 90 / 100, premium, Low AI-generic risk
+- `dentist-01-clinical`: 90 / 100, premium, Low AI-generic risk
+
+Browser route matrix:
+
+- Viewports checked: 375px, 768px, 1024px, 1440px
+- Routes checked per viewport: 46
+- Total route/viewport checks: 184
+- Failures: 0
+
+Browser interaction checks:
+
+- Primary CTA flow: pass for all four completed templates
+- Relevant form validation and local success state: pass for all four completed templates
+- Mobile navigation: pass for all four completed templates
+- Desktop navigation: pass for all four completed templates
+- FAQ accordion: pass for all four completed templates
+- Gallery/interactive sections: pass where applicable; dentist has no gallery route by design
+- Template-specific 404 route: pass for all four completed templates
+- Console errors: 0
+- Hydration errors: 0
+- Horizontal overflow: 0 failures across checked viewports
+- Broken showcase links: 0
+
+Static review findings:
+
+- Shared UI usage is preserved through `Header`, `Footer`, `FAQAccordion`, `ManagedForm`, `JsonLd`, and token helpers.
+- No major visible template-specific business text was found in reusable UI components.
+- Locale-ready structure is preserved through `TemplateLocaleConfig`, localized content records, locale-aware path helpers, `lang`, and `dir`.
+- Code duplication is acceptable for Batch 1; repeated behavior remains in shared packages while visual systems stay isolated by template package.
+
+Issues found and fixes applied:
+
+- Fixed stale showcase completed-template count by deriving it from `templateRegistry` instead of hardcoding `1`.
+- Split the Browser automation into smaller route, showcase, interaction, and console passes after one combined script exceeded the automation timeout.
+
+Remaining Medium/Low issues:
+
+- Medium: gallery routes still use designed placeholder compositions instead of fuller original image sets.
+- Low: e2e is still not configured; `pnpm run --if-present e2e` exits cleanly because no script exists.
+- Low: current locale data is English-only, although the structure is language-ready.
+- Low: future batches must avoid repeating Batch 1 hero and section rhythms.
+
+Command verification:
+
+- `git status --short`: pass, intended Batch 1 source/docs/assets visible for Git review
+- `git diff --stat`: pass
+- `git diff --check`: pass
+- `git diff --cached --stat`: pass
+- `git diff --cached --check`: pass
+- `pnpm install`: pass
+- `pnpm run --if-present format`: pass
+- `pnpm lint`: pass
+- `pnpm typecheck`: pass
+- `pnpm test`: pass
+- `pnpm build`: pass
+- `pnpm run --if-present e2e`: pass/no script configured
+
+Status: Pass
+
+## Phase Batch 1 Duplication Refactor
+
+Date: 2026-07-01
+
+Scope:
+
+- Refactor high-value duplication after Batch 1 acceptance only.
+- No Batch 2 work, Sanity work, new templates, architecture expansion, commit, or redesign.
+- Completed templates preserved: `restaurant-01-fine-dining`, `hotel-01-luxury`, `beauty-02-spa`, `dentist-01-clinical`.
+
+Duplicated patterns reviewed:
+
+- Headers, footers, forms, conversion flows, CTA sections, FAQ sections, gallery sections, location blocks, cards, SEO helpers, content models, route rendering, and QA patterns.
+
+Refactored:
+
+- Added shared content routing helpers in `packages/content/src/routing.ts`.
+- Updated restaurant, hotel, spa, and dentist content wrappers to delegate repeated path, navigation, and page SEO resolution logic.
+- Replaced repeated completed-template branches in the showcase route with a completed-template route registry.
+- Added focused tests for shared route helper behavior.
+
+Intentionally not refactored:
+
+- Unique hero compositions.
+- Template-specific visual rhythms and section order.
+- Category-specific conversion blocks.
+- Template-specific header treatments and CTA destinations.
+- Gallery art direction and tone choices.
+- Form copy and field sets.
+
+Browser preview:
+
+- Production preview target: `http://localhost:3001` using `next start`.
+- Successful in-app Browser checks:
+  - `/` at 375px: pass, no horizontal overflow, no broken images.
+  - `/templates/restaurant-01-fine-dining` at 1440px: pass, no horizontal overflow, no broken images.
+  - `/templates/dentist-01-clinical` at 1440px: pass, no horizontal overflow, no broken images.
+- In-app Browser multi-route batches timed out repeatedly:
+  - 21-route matrix across all requested widths.
+  - 21-route 375px pass.
+  - 20-check core visual pass.
+  - 5-route 375px core pass.
+  - 768px and 1024px viewport-only follow-up.
+- The Browser backend was available and used; the limitation was the control surface timing out on multi-route or repeated viewport automation.
+
+Command verification:
+
+- `git status --short`: pass, intended staged Batch 1 files plus unstaged refactor files visible before staging.
+- `git diff --stat`: pass.
+- `git diff --check`: pass.
+- `git diff --cached --stat`: pass.
+- `git diff --cached --check`: pass.
+- `pnpm install`: pass, already up to date.
+- `pnpm run --if-present format`: pass.
+- `pnpm lint`: pass.
+- `pnpm typecheck`: pass.
+- `pnpm test`: pass, 3 files / 11 tests.
+- `pnpm build`: pass, including 58 generated static pages.
+- `pnpm run --if-present e2e`: pass/no script configured.
+- Focused content tests passed after the routing helper refactor.
+- Workspace typecheck passed after explicit generic typing in the helper test.
+- A production build passed and generated 58 static pages through the refactored route registry before Browser preview.
+
+Remaining issues:
+
+- In-app Browser automation is too slow for a full route/viewport matrix in one Codex tool pass.
+- E2E is still not configured.
+- The refactor deliberately leaves visual duplication in place when that duplication carries category identity.
+
+Status: Pass for scoped code refactor; Browser automation limitation logged.

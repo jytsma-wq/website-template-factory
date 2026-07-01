@@ -1,4 +1,4 @@
-import { plannedTemplateCount } from "@website-template-factory/content";
+import { plannedTemplateCount, templateRegistry } from "@website-template-factory/content";
 import { templateThemeIds, themePresets, tokens } from "@website-template-factory/tokens";
 import {
   Badge,
@@ -14,7 +14,9 @@ import Link from "next/link";
 import { TemplateExplorer } from "../components/template-explorer";
 
 const qualityGates = ["Original", "Responsive", "Accessible", "Fast", "SEO-ready", "Customizable"];
-const completedTemplateCount = 1;
+const completedTemplateCount = templateRegistry.filter(
+  (template) => template.status === "complete"
+).length;
 
 export default function HomePage() {
   return (
@@ -112,8 +114,8 @@ export default function HomePage() {
                 </div>
               </dl>
               <p className="mt-4 text-sm leading-6 text-slate-400">
-                The pilot restaurant preview is complete. Remaining preview routes show clear
-                placeholders until their templates are built.
+                Completed previews are live for the restaurant pilot and Batch 1. Remaining preview
+                routes show clear placeholders until their templates are built.
               </p>
             </div>
           </Container>

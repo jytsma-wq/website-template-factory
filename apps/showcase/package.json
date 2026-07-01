@@ -12,6 +12,9 @@
   },
   "dependencies": {
     "@website-template-factory/content": "workspace:*",
+    "@website-template-factory/template-beauty-salon": "workspace:*",
+    "@website-template-factory/template-dentist": "workspace:*",
+    "@website-template-factory/template-hotel": "workspace:*",
     "@website-template-factory/template-restaurant": "workspace:*",
     "@website-template-factory/tokens": "workspace:*",
     "@website-template-factory/ui": "workspace:*",

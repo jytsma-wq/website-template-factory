@@ -19,15 +19,27 @@ type ManagedFormProps = {
   fields: readonly FormFieldConfig[];
   submitLabel: string;
   successMessage: string;
+  emptySelectLabel?: string;
+  validationMessages?: {
+    required?: string;
+    email?: string;
+    numberMin?: string;
+  };
   className?: string;
 };
 
-function ManagedForm({
+function formatValidationMessage(message: string, field: string, min?: number) {
+  return message.replace("{field}", field).replace("{min}", String(min ?? 1));
+}
+
+export function ManagedForm({
   title,
   description,
   fields,
   submitLabel,
   successMessage,
+  emptySelectLabel = "Select an option",
+  validationMessages,
   className
 }: ManagedFormProps) {
   const initialValues = useMemo(
@@ -54,11 +66,15 @@ function ManagedForm({
       const value = values[field.name]?.trim() ?? "";
 
       if (field.required && !value) {
-        nextErrors[field.name] = `${field.label} is required.`;
+        nextErrors[field.name] = validationMessages?.required
+          ? formatValidationMessage(validationMessages.required, field.label)
+          : `${field.label} is required.`;
       } else if (field.type === "email" && value && !value.includes("@")) {
-        nextErrors[field.name] = "Enter a valid email address.";
+        nextErrors[field.name] = validationMessages?.email ?? "Enter a valid email address.";
       } else if (field.type === "number" && value && Number(value) < 1) {
-        nextErrors[field.name] = `${field.label} must be at least 1.`;
+        nextErrors[field.name] = validationMessages?.numberMin
+          ? formatValidationMessage(validationMessages.numberMin, field.label, 1)
+          : `${field.label} must be at least 1.`;
       }
     }
 
@@ -125,7 +141,7 @@ function ManagedForm({
                   aria-describedby={describedBy || undefined}
                   onChange={(event) => updateValue(field.name, event.target.value)}
                 >
-                  <option value="">Select an option</option>
+                  <option value="">{emptySelectLabel}</option>
                   {field.options?.map((option) => (
                     <option key={option} value={option}>
                       {option}

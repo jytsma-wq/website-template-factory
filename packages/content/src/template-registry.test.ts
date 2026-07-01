@@ -1,13 +1,29 @@
 import { describe, expect, it } from "vitest";
 
 import {
+  beautySpaContent,
+  beautySpaPageSlugs,
+  createTemplateNavigation,
+  createTemplatePath,
+  createBeautySpaPath,
+  createDentistClinicalPath,
+  createHotelLuxuryPath,
   createRestaurantFineDiningPath,
+  dentistClinicalContent,
+  dentistClinicalPageSlugs,
+  getBeautySpaPage,
+  getDentistClinicalPage,
+  getHotelLuxuryPage,
   getRestaurantFineDiningNavigation,
   getRestaurantPage,
   getTemplateById,
+  hotelLuxuryContent,
+  hotelLuxuryPageSlugs,
   restaurantFineDiningContent,
   restaurantFineDiningPageSlugs,
-  templateRegistry
+  resolveTemplatePage,
+  templateRegistry,
+  type RoutableTemplatePage
 } from "./index";
 
 const requiredTemplateIds = [
@@ -51,12 +67,19 @@ describe("template registry", () => {
     }
   });
 
-  it("marks restaurant-01-fine-dining as the first completed template", () => {
-    const template = getTemplateById("restaurant-01-fine-dining");
+  it("marks the pilot and Batch 1 templates as complete", () => {
+    const completedTemplates = templateRegistry
+      .filter((template) => template.status === "complete")
+      .map((template) => template.id);
 
-    expect(template.status).toBe("complete");
-    expect(template.previewHref).toBe("/templates/restaurant-01-fine-dining");
-    expect(template.requiredPages).toEqual([
+    expect(completedTemplates).toEqual([
+      "hotel-01-luxury",
+      "dentist-01-clinical",
+      "beauty-02-spa",
+      "restaurant-01-fine-dining"
+    ]);
+
+    expect(getTemplateById("restaurant-01-fine-dining").requiredPages).toEqual([
       "Home",
       "Menu",
       "Tasting Menu",
@@ -68,6 +91,98 @@ describe("template registry", () => {
       "FAQ",
       "404"
     ]);
+  });
+});
+
+describe("batch one content", () => {
+  it("shares typed route helpers for paths, navigation and page SEO", () => {
+    const pages: readonly RoutableTemplatePage<"" | "details">[] = [
+      {
+        slug: "",
+        title: "Home",
+        navLabel: "Home",
+        intro: "Home intro.",
+        seo: {
+          title: "Home",
+          description: "Home description.",
+          canonicalPath: "/demo"
+        }
+      },
+      {
+        slug: "details",
+        title: "Details",
+        navLabel: "Details",
+        intro: "Details intro.",
+        seo: {
+          title: "Details",
+          description: "Details description.",
+          canonicalPath: "/demo/details"
+        }
+      }
+    ] as const;
+
+    expect(createTemplatePath("/demo", "details")).toBe("/demo/details");
+    expect(createTemplatePath("/demo", "")).toBe("/demo");
+    expect(createTemplateNavigation("/demo", [{ label: "Details", slug: "details" }])).toEqual([
+      { label: "Details", href: "/demo/details" }
+    ]);
+    expect(
+      resolveTemplatePage<"" | "details", RoutableTemplatePage<"" | "details">>({
+        pages,
+        slug: "details",
+        basePath: "/client-demo",
+        locale: "en",
+        templateLabel: "demo"
+      }).seo
+    ).toEqual(
+      expect.objectContaining({
+        canonicalPath: "/client-demo/details",
+        locale: "en"
+      })
+    );
+    expect(() =>
+      resolveTemplatePage<"" | "details", RoutableTemplatePage<"" | "details">>({
+        pages,
+        slug: "missing" as "" | "details",
+        basePath: "/demo",
+        locale: "en",
+        templateLabel: "demo"
+      })
+    ).toThrow("Unknown demo page: missing");
+  });
+
+  it("contains required page slugs and locale-ready form content", () => {
+    expect(hotelLuxuryPageSlugs).toContain("rooms/signature-suite");
+    expect(beautySpaPageSlugs).toContain("treatments/mineral-reset");
+    expect(dentistClinicalPageSlugs).toContain("treatments/preventive-care");
+
+    expect(hotelLuxuryContent.booking.fields.map((field) => field.name)).toContain("arrival");
+    expect(beautySpaContent.booking.fields.map((field) => field.name)).toContain("treatment");
+    expect(dentistClinicalContent.appointment.fields.map((field) => field.name)).toContain(
+      "visitType"
+    );
+
+    expect(dentistClinicalContent.appointment.description).toContain("avoids sensitive health");
+  });
+
+  it("derives Batch 1 paths and metadata from caller-provided base paths", () => {
+    expect(createHotelLuxuryPath("/hotel", "rooms/signature-suite")).toBe(
+      "/hotel/rooms/signature-suite"
+    );
+    expect(createBeautySpaPath("/spa", "treatments/mineral-reset")).toBe(
+      "/spa/treatments/mineral-reset"
+    );
+    expect(createDentistClinicalPath("/clinic", "appointment")).toBe("/clinic/appointment");
+
+    expect(getHotelLuxuryPage("booking", "/hotel").seo).toEqual(
+      expect.objectContaining({ canonicalPath: "/hotel/booking", locale: "en" })
+    );
+    expect(getBeautySpaPage("booking", "/spa").seo).toEqual(
+      expect.objectContaining({ canonicalPath: "/spa/booking", locale: "en" })
+    );
+    expect(getDentistClinicalPage("appointment", "/clinic").seo).toEqual(
+      expect.objectContaining({ canonicalPath: "/clinic/appointment", locale: "en" })
+    );
   });
 });
 

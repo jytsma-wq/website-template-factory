@@ -11,6 +11,7 @@ export {
   AppointmentForm,
   BookingForm,
   ContactForm,
+  ManagedForm,
   NewsletterForm,
   ReservationForm,
   type FormFieldConfig

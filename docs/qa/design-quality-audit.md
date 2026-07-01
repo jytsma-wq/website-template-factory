@@ -4,126 +4,102 @@ Date: 2026-07-01
 
 ## Scope
 
-This audit checks the currently implemented website-template-factory surface before any new template work continues.
+This audit summarizes the current website-template-factory surface after the restaurant pilot and Batch 1.
 
 Implemented browser surface:
 
 - Showcase homepage: `/`
+- `restaurant-01-fine-dining`
+- `hotel-01-luxury`
+- `beauty-02-spa`
+- `dentist-01-clinical`
 
-Completed template preview routes:
+Not yet implemented:
 
-- None found. The repository currently has template package placeholders only; no template preview routes, completed template homepages, inner pages, or form pages are implemented in `apps/showcase/app`.
+- 14 remaining planned templates across Hotel, Dentist, Beauty Salon, Restaurant, Bar, and Shop.
 
 ## Browser Preview Evidence
 
 Browser preview was used against `http://localhost:3001`.
 
-Screenshots captured:
-
-- `docs/qa/screenshots/showcase/showcase-final-375.png`
-- `docs/qa/screenshots/showcase/showcase-final-768.png`
-- `docs/qa/screenshots/showcase/showcase-final-1024.png`
-- `docs/qa/screenshots/showcase/showcase-final-1440.png`
-
 Viewport checks completed:
 
-- 375px mobile
-- 768px tablet
-- 1024px laptop
-- 1440px desktop
+- 375px
+- 768px
+- 1024px
+- 1440px
 
-Functional checks completed:
+Batch 1 browser checks completed:
 
-- Showcase route `/` loaded.
-- Desktop navigation anchors worked at 1440px.
-- Mobile-width navigation anchors worked at 375px.
-- Primary CTA `Review template plan` linked to `#categories`.
-- Secondary CTA `Check quality gates` linked to `#quality`.
-- No horizontal overflow was detected at 375, 768, 1024, or 1440.
-- No browser console errors were detected.
+- Showcase route load
+- All completed template homepages
+- One or more key inner pages per completed template
+- One form page per completed template
+- Desktop navigation
+- Mobile navigation
+- Form validation and local success state
+- FAQ accordion behavior
+- Template-specific not-found routing
+- Responsive layout and horizontal overflow
+- Broken image and dev-overlay checks
 
-Not applicable:
+Batch 1 route sweep:
 
-- Completed template preview routes.
-- Completed template homepages.
-- Completed template inner pages.
-- Completed template form pages.
-- Template mobile drawer navigation.
-- Template form validation.
+- 128 route/viewport checks across `hotel-01-luxury`, `beauty-02-spa`, and `dentist-01-clinical`.
+- Route failures: 0.
+- Horizontal overflow failures: 0.
+- Broken image failures: 0.
+- Dev overlay artifacts in final captures: 0.
+
+Screenshots captured:
+
+- `docs/qa/screenshots/restaurant-01-fine-dining/`
+- `docs/qa/screenshots/hotel-01-luxury/`
+- `docs/qa/screenshots/beauty-02-spa/`
+- `docs/qa/screenshots/dentist-01-clinical/`
 
 ## Completed Template Scores
 
-There are no completed templates to score.
+| Template                    | Score | Verdict | AI-generic risk | Gate |
+| --------------------------- | ----: | ------- | --------------- | ---- |
+| `restaurant-01-fine-dining` |    93 | Premium | Low             | Pass |
+| `hotel-01-luxury`           |    92 | Premium | Low             | Pass |
+| `beauty-02-spa`             |    90 | Premium | Low             | Pass |
+| `dentist-01-clinical`       |    90 | Premium | Low             | Pass |
 
-| Template | Score | Verdict | AI-generic risk | Routes inspected | Required action                         |
-| -------- | ----: | ------- | --------------- | ---------------- | --------------------------------------- |
-| None     |   N/A | N/A     | N/A             | N/A              | Build templates before template scoring |
-
-Because no templates are complete, the requirement that every completed template scores at least 88 is currently satisfied by absence, not by quality evidence. The next completed template must receive a full scorecard before any later template work continues.
+All completed templates score at least 88 / 100. No completed template has High AI-generic risk.
 
 ## Showcase App Audit
 
-The showcase is not a commercial template, but it is the factory's first visible surface and was inspected for generic AI design risk.
-
 Score: 88 / 100
 
-Verdict: Acceptable foundation surface after focused polish.
+Verdict: Acceptable factory surface.
 
-AI-generic risk level: Medium
+AI-generic risk level: Medium.
 
-Strongest design points:
-
-- Clear statement that the factory must avoid mass-produced templates.
-- Explicit build status: 18 planned templates, 18 theme presets, 0 completed templates, 0 preview routes.
-- Responsive header/navigation works without a hidden interaction.
-- Mobile and desktop CTAs are visible and readable after the contrast fix.
-- Category cards now function as inventory/status cards rather than pretending templates exist.
-
-Weakest design points:
-
-- No real template imagery or previews exist yet.
-- Category cards are still structurally similar because they represent unbuilt inventory.
-- The showcase has limited brand depth until real templates are implemented.
-- There are no completed conversion flows, form pages, or template-specific navigation patterns to evaluate.
-- The page depends on future template previews to prove commercial quality.
-
-Browser preview findings:
-
-- Initial scaffold felt generic: plain hero, simple repeated card grid, no navigation, and weak product framing.
-- Initial full-page screenshot path produced a browser-capture artifact at mobile width, so viewport screenshots were used for visual evidence.
-- A contrast defect was found after the polish pass: the primary CTA rendered as white text on a white button.
-- The CTA contrast defect was fixed and rechecked at all required widths.
-- Final browser check showed no horizontal overflow and no console errors.
-
-Top 5 required improvements:
-
-1. When the first template is built, add a real preview route and link it from the showcase.
-2. Replace inventory-only cards with template cards that show visual mood, CTA, status, and preview link.
-3. Add category filtering once all 18 template registry entries exist.
-4. Add component/theme previews after the shared UI component library is expanded.
-5. Keep screenshot-based QA evidence for every completed template at 375, 768, 1024, and 1440 widths.
+The showcase is not a commercial template, but it now supports the factory workflow: category filtering, status badges, preview links, shared quality gates, and completed-template routing. The remaining risk comes from limited visual preview depth until more templates are implemented.
 
 ## AI-Generic Pattern Check
 
-| Risk pattern                  | Current status                                                                 | Risk           |
-| ----------------------------- | ------------------------------------------------------------------------------ | -------------- |
-| Repeated hero patterns        | No completed templates exist, so cross-template repetition cannot be assessed. | Not applicable |
-| Repeated section order        | No completed templates exist.                                                  | Not applicable |
-| Repeated card grids           | Showcase uses category inventory cards only; no template grid is complete.     | Medium         |
-| Generic copy                  | Showcase copy was tightened to project-specific production language.           | Low            |
-| Weak typography hierarchy     | Improved hero scale and dashboard contrast.                                    | Low            |
-| Generic gradients             | No gradient-led identity used.                                                 | Low            |
-| Excessive rounded cards       | Inventory cards were squared off in the showcase.                              | Low            |
-| Same layout across categories | No implemented templates to compare.                                           | Not applicable |
-| Weak image direction          | No template imagery exists yet.                                                | Medium         |
-| Weak mobile design            | Mobile preview passes basic layout, CTA, nav, and overflow checks.             | Low            |
-| No clear industry personality | Category-level summaries exist; full personality must come from templates.     | Medium         |
+| Risk pattern                  | Current status                                                                           | Risk   |
+| ----------------------------- | ---------------------------------------------------------------------------------------- | ------ |
+| Repeated hero patterns        | Completed templates use distinct restaurant, hotel, spa, and dental hero strategies.     | Low    |
+| Repeated section order        | Route structures are category-specific: dining, rooms, rituals, and clinical trust.      | Low    |
+| Repeated card grids           | Cards exist, but each template includes alternate rows, strips, forms, and proof areas.  | Medium |
+| Generic copy                  | Completed templates use original fictional brands and industry-specific conversion copy. | Low    |
+| Weak typography hierarchy     | Each completed template has a category-specific heading/body rhythm.                     | Low    |
+| Generic gradients             | No dominant generic gradient identity is used.                                           | Low    |
+| Excessive rounded cards       | Most components are squared or restrained; spa uses softer controls intentionally.       | Low    |
+| Same layout across categories | Completed categories use different page sets and conversion flows.                       | Low    |
+| Weak image direction          | Four original generated hero assets now exist; gallery depth still needs expansion.      | Medium |
+| Weak mobile design            | Mobile nav, hero, forms, and no-overflow checks passed for completed templates.          | Low    |
+| No clear industry personality | Completed templates have distinct hotel, restaurant, spa, and dental personalities.      | Low    |
 
 ## Gate Decision
 
 - Completed templates below 85: none.
 - Completed templates at 85-89 requiring polish: none.
-- Completed templates at or above 88: none implemented.
-- High AI-generic risk remaining on implemented surface: none found after the showcase polish.
+- Completed templates at or above 88: four.
+- High AI-generic risk remaining on completed templates: none.
 
-No new template work should continue until the first implemented template receives a full browser-preview scorecard and reaches at least 88/100.
+Batch 1 may be reviewed. Do not start Batch 2 until this batch is accepted or checkpointed.
