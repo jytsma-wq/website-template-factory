@@ -12,16 +12,16 @@ export type NavigationItem = {
 type MobileNavigationProps = {
   items: readonly NavigationItem[];
   cta?: NavigationItem | undefined;
-  menuLabel?: string | undefined;
-  closeLabel?: string | undefined;
+  menuLabel: string;
+  closeLabel: string;
   className?: string;
 };
 
 export function MobileNavigation({
   items,
   cta,
-  menuLabel = "Menu",
-  closeLabel = "Close",
+  menuLabel,
+  closeLabel,
   className
 }: MobileNavigationProps) {
   const [open, setOpen] = useState(false);

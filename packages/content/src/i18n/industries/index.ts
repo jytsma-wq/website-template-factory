@@ -1,0 +1,1 @@
+export { industryTranslationPacks } from "./data";

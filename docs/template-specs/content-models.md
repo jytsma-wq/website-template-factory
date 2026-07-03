@@ -33,6 +33,10 @@ Required pattern:
 - derive links from `basePath` plus slugs
 - keep labels, SEO, form fields, and page copy in content/config
 - use localized records when a template enables more than one locale
+- reuse `packages/content/src/i18n` base packs for common labels, forms, validation, SEO fallbacks,
+  and legal placeholders
+- reuse industry packs for repeated bar, hotel, dentist, beauty, restaurant, and shop vocabulary
+- keep template-specific and client-specific copy in template content or client overrides
 
 Example shape:
 
@@ -48,6 +52,16 @@ type LocalizedValue<T> = Record<string, T>;
 ```
 
 The first pilot currently uses one locale, `en`, but the model must not make `en`, `nl`, or any other locale mandatory for future sites.
+
+Language-pack merge order:
+
+1. base locale pack
+2. industry locale pack
+3. template-level content
+4. client-specific overrides
+
+Client overrides win. `fallbackLocale` fills missing keys. Run `pnpm run i18n:check` before
+shipping localized client content.
 
 ## Content Source Contract
 

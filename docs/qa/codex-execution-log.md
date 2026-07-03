@@ -773,6 +773,63 @@ Artifacts:
 
 Status: Pass. Template scores remain at least 88/100 and AI-generic risk remains Low.
 
+## Phase Language Packs
+
+Date: 2026-07-03
+
+Scope:
+
+- Implement reusable base and industry language packs.
+- Preserve static content as the default source.
+- Preserve optional Sanity compatibility.
+- Do not start client-site or full-website translation work.
+- Do not redesign templates or build new templates.
+
+Implemented:
+
+- Added `packages/content/src/i18n` with locale types, registry, base packs, industry packs, merge helpers, formatting helpers, validation helpers, and client override examples.
+- Added initial base packs for `en`, `ka`, `ru`, `de`, `fr`, `tr`, `ar`, `nl`, `he`, and `es`.
+- Added industry packs for bar, hotel, dentist, beauty, restaurant, and shop across all 10 initial locales.
+- Added merge order support: base -> industry -> template -> client override.
+- Added fallback behavior and missing-key validation.
+- Added `pnpm run i18n:check`.
+- Exported i18n helpers from `packages/content`.
+- Made shared form and mobile navigation convenience components receive visible labels through props instead of owning English defaults.
+- Added `docs/template-specs/language-packs-standard.md`.
+- Updated i18n, content-model, and client-build docs.
+- Added `docs/qa/language-packs-verification.md`.
+
+Focused verification:
+
+- `pnpm exec vitest run packages/content/src/i18n/language-packs.test.ts packages/content/src/i18n/i18n-check.test.ts`: pass, 2 files / 36 tests.
+- `pnpm run i18n:check`: pass, 1 file / 1 test.
+- `pnpm --filter @website-template-factory/content test`: pass, 6 files / 63 tests.
+- Touched package typechecks for content, UI, restaurant template, and showcase: pass.
+
+Browser preview:
+
+- Target: `http://localhost:3001`.
+- Browser: system Chrome through Playwright.
+- Routes checked: showcase homepage, bar home and reservations, hotel home and booking, dentist home and appointment, aesthetic clinic home, shop home and cart preview.
+- Viewports checked: 375px, 768px, 1024px, 1440px.
+- Route/viewport checks: 40.
+- Mobile navigation checks: 9.
+- Result: pass with no console errors, page errors, hydration errors, broken routes, horizontal overflow, missing forms on form routes, or Sanity env crashes.
+
+Final verification:
+
+- `pnpm install --frozen-lockfile`: pass.
+- `pnpm run --if-present format`: pass.
+- `pnpm run --if-present format:check`: pass.
+- `pnpm lint`: pass.
+- `pnpm typecheck`: pass.
+- `pnpm test`: pass, 7 files / 66 tests.
+- `pnpm build`: pass, 184 static pages generated.
+- `pnpm run --if-present i18n:check`: pass, 1 file / 1 test.
+- `pnpm run --if-present e2e`: pass/no root script configured.
+
+Status: Pass. Language-pack system is implemented and remains uncommitted for review.
+
 ## Phase Repository Reconciliation
 
 Date: 2026-07-03

@@ -1290,6 +1290,54 @@ export const staticContentSource = createStaticContentSource([
 export * from "./content-source";
 export * from "./localization";
 export * from "./routing";
+export * as i18n from "./i18n";
+export {
+  assertI18nSetupValid,
+  assertValidSiteLanguageConfig,
+  baseTranslationPacks,
+  createLocaleRegistry,
+  deepMergeTranslations,
+  formatCurrencyForLocale,
+  formatDateForLocale,
+  formatNumberForLocale,
+  formatTimeForLocale,
+  getBaseTranslations,
+  getHtmlLang,
+  getIndustryTranslations,
+  getLocaleConfig,
+  getLocaleDirection,
+  getTextDirection,
+  getTranslationValue,
+  industrySlugs,
+  industryTranslationPacks,
+  initialLocaleCodes,
+  isLocaleSupported,
+  localeRegistry,
+  mergeTranslationLayers,
+  normalizeLocale,
+  resolveClientTranslations,
+  validateI18nSetup,
+  validateSiteLanguageConfig,
+  validateTranslationShape,
+  type BarIndustryTranslations,
+  type BeautyIndustryTranslations,
+  type CommonTranslations,
+  type DentistIndustryTranslations,
+  type FormTranslations,
+  type HotelIndustryTranslations,
+  type IndustrySlug,
+  type IndustryTranslations,
+  type LegalTranslations,
+  type LocaleConfig,
+  type LocaleDirection,
+  type RestaurantIndustryTranslations,
+  type SeoTranslations,
+  type ShopIndustryTranslations,
+  type SiteLanguageConfig,
+  type TranslationLayer,
+  type TranslationPack,
+  type ValidationTranslations
+} from "./i18n";
 export { createStaticContentSource } from "./static-source";
 export * from "./batch-one";
 export * from "./batch-two";

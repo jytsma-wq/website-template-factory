@@ -13,7 +13,7 @@ export type FormFieldConfig = {
   helperText?: string;
 };
 
-type ManagedFormProps = {
+export type ManagedFormProps = {
   title: string;
   description?: string;
   fields: readonly FormFieldConfig[];
@@ -199,58 +199,22 @@ export function ManagedForm({
   );
 }
 
-export function ContactForm(props: Omit<ManagedFormProps, "submitLabel" | "successMessage">) {
-  return (
-    <ManagedForm
-      {...props}
-      submitLabel="Send message"
-      successMessage="Message received. This demo keeps the response local."
-    />
-  );
+export function ContactForm(props: ManagedFormProps) {
+  return <ManagedForm {...props} />;
 }
 
-export function BookingForm(props: Omit<ManagedFormProps, "submitLabel" | "successMessage">) {
-  return (
-    <ManagedForm
-      {...props}
-      submitLabel="Request booking"
-      successMessage="Booking request received. This is a local demo state."
-    />
-  );
+export function BookingForm(props: ManagedFormProps) {
+  return <ManagedForm {...props} />;
 }
 
-export function ReservationForm(
-  props: Omit<ManagedFormProps, "submitLabel" | "successMessage"> & { successMessage?: string }
-) {
-  return (
-    <ManagedForm
-      {...props}
-      submitLabel="Request reservation"
-      successMessage={
-        props.successMessage ?? "Reservation request received. This is a local demo state."
-      }
-    />
-  );
+export function ReservationForm(props: ManagedFormProps) {
+  return <ManagedForm {...props} />;
 }
 
-export function AppointmentForm(props: Omit<ManagedFormProps, "submitLabel" | "successMessage">) {
-  return (
-    <ManagedForm
-      {...props}
-      submitLabel="Request appointment"
-      successMessage="Appointment request received. This is a local demo state."
-    />
-  );
+export function AppointmentForm(props: ManagedFormProps) {
+  return <ManagedForm {...props} />;
 }
 
-export function NewsletterForm() {
-  return (
-    <ManagedForm
-      title="Join the list"
-      description="Collect email interest without blocking the primary conversion flow."
-      fields={[{ name: "email", label: "Email", type: "email", required: true }]}
-      submitLabel="Subscribe"
-      successMessage="Subscribed locally for this demo."
-    />
-  );
+export function NewsletterForm(props: ManagedFormProps) {
+  return <ManagedForm {...props} />;
 }

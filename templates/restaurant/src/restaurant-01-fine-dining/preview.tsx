@@ -96,6 +96,8 @@ export function RestaurantFineDiningTemplate({
           label: content.hero.primaryCta,
           href: createRestaurantFineDiningPath(basePath, "reservations")
         }}
+        mobileMenuLabel="Menu"
+        mobileCloseLabel="Close"
         className="bg-[#16110d]/95 text-[#f7ead7]"
       />
       {slug === "" ? (
@@ -507,6 +509,7 @@ function ReservationsPage() {
           title={content.reservation.title}
           description={content.reservation.description}
           fields={content.reservation.fields}
+          submitLabel="Request reservation"
           successMessage={content.reservation.successMessage}
         />
       </Container>

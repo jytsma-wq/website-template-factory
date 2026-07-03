@@ -47,6 +47,47 @@ Set:
 
 Do not force Dutch, English or any fixed language strategy globally.
 
+Reuse language packs before translating client-specific copy:
+
+1. base pack for common UI, forms, validation, SEO fallbacks, and legal placeholders
+2. industry pack for repeated bar, hotel, dentist, beauty, restaurant, or shop vocabulary
+3. template content for page-specific copy
+4. client overrides for the business-specific voice and facts
+
+Example:
+
+```ts
+const siteLanguageConfig = {
+  defaultLocale: "ka",
+  fallbackLocale: "en",
+  enabledLocales: ["ka", "ru", "en"]
+};
+```
+
+Dutch example:
+
+```ts
+const dutchClientLanguageConfig = {
+  defaultLocale: "nl",
+  fallbackLocale: "en",
+  enabledLocales: ["nl", "en", "de"]
+};
+```
+
+Hebrew/Arabic RTL example:
+
+```ts
+const rtlClientLanguageConfig = {
+  defaultLocale: "he",
+  fallbackLocale: "en",
+  enabledLocales: ["he", "ar", "en"]
+};
+```
+
+Run `pnpm run i18n:check` after adding or changing packs. Production translations require
+native/local review; medical, dental, aesthetic, legal, alcohol, SEO, and RTL launches require
+specialist review and browser QA.
+
 ## 5. Customize Theme
 
 Use `packages/tokens` for theme presets and template-level CSS variables. Preserve readable contrast and mobile spacing.

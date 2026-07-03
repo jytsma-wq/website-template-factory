@@ -231,6 +231,8 @@ export default function HomePage() {
                   <ReservationForm
                     title="Demo reservation form"
                     description="Shared form validation preview for future booking, appointment, and reservation flows."
+                    submitLabel="Request reservation"
+                    successMessage="Reservation request received. This is a local demo state."
                     fields={[
                       { name: "name", label: "Name", type: "text", required: true },
                       { name: "email", label: "Email", type: "email", required: true },

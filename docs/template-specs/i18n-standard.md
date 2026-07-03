@@ -4,6 +4,10 @@
 
 Templates must be language-neutral. The factory must support clients that use English, Dutch, Georgian, Arabic, Hebrew, mixed-language sites, or any other locale code without changing shared components.
 
+Reusable language packs live in `packages/content/src/i18n`. They provide base UI labels, form
+copy, validation messages, SEO fallbacks, legal placeholders, and industry vocabulary. They do not
+bulk-translate full websites.
+
 ## Required Locale Contract
 
 Every template content/config must be able to define:
@@ -23,6 +27,33 @@ No factory code may treat Dutch as the default website language. No factory code
 CMS-backed content must not use language-specific field names such as `title_en`, `title_nl`, or
 `slug_ka`. Use arbitrary locale records or locale/value arrays, then resolve values through shared
 helpers.
+
+## Language Pack Merge Order
+
+Client sites should resolve copy in this order:
+
+1. base locale pack
+2. industry locale pack
+3. template-level content
+4. client-specific overrides
+
+Client overrides win. `fallbackLocale` fills missing keys. Missing translations must be detectable
+in development through `pnpm run i18n:check`.
+
+Initial base and industry packs exist for:
+
+- `en`
+- `ka`
+- `ru`
+- `de`
+- `fr`
+- `tr`
+- `ar`
+- `nl`
+- `he`
+- `es`
+
+Arabic and Hebrew are `rtl`. Dutch and Spanish are `ltr`.
 
 ## Rendering Rules
 
@@ -54,6 +85,13 @@ Use the shared helpers in `packages/content`:
 - `getLocalizedSEO`
 - `getDirectionForLocale`
 - `detectMissingTranslations`
+- `mergeTranslationLayers`
+- `getBaseTranslations`
+- `getIndustryTranslations`
+- `formatDateForLocale`
+- `formatCurrencyForLocale`
+- `getTextDirection`
+- `validateI18nSetup`
 
 Adapters must resolve locale fallback before passing visible text into template renderers or shared
 UI components.
@@ -70,8 +108,17 @@ Forms must support localized:
 - consent text
 - select options
 
-## Current Pilot Status
+## Review Requirements
 
-`restaurant-01-fine-dining` currently ships one enabled locale, `en`, with `ltr` direction. That is acceptable for the pilot because the content contract supports arbitrary future locale codes and does not treat English or Dutch as a factory-wide default.
+Language pack translations are drafts. Production client sites require native/local review. Medical,
+dental, aesthetic, legal, alcohol, SEO, and RTL content require specialist review and browser QA.
+
+## Current Template Status
+
+Completed templates currently ship static English demo content with `en` enabled by default. That is
+acceptable because the content contract supports arbitrary future locale codes and does not treat
+English, Dutch, or any other locale as a factory-wide default.
 
 Future localized templates should add localized content records rather than hard-coding translated strings in renderers.
+
+See `docs/template-specs/language-packs-standard.md`.

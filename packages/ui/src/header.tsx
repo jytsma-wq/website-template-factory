@@ -10,8 +10,8 @@ type HeaderProps = {
   homeHref: string;
   items: readonly NavigationItem[];
   cta?: NavigationItem;
-  mobileMenuLabel?: string;
-  mobileCloseLabel?: string;
+  mobileMenuLabel: string;
+  mobileCloseLabel: string;
   className?: string;
 };
 
