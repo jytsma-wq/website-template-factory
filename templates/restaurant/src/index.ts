@@ -1,7 +1,7 @@
 export const templateFamily = {
   category: "restaurant",
   plannedTemplates: 3,
-  status: "planned"
+  status: "complete"
 } as const;
 
 export {

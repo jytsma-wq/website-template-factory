@@ -773,6 +773,57 @@ Artifacts:
 
 Status: Pass. Template scores remain at least 88/100 and AI-generic risk remains Low.
 
+## Phase Repository Reconciliation
+
+Date: 2026-07-03
+
+Scope:
+
+- Reconcile the restarted GitHub checkout against the documented v1.0.0 release state.
+- Fix stale release metadata, homepage copy, package status metadata, and showcase transpile config.
+- Confirm optional Sanity remains optional and static content remains default.
+- Do not start language-pack work.
+
+Release state:
+
+- Branch: `codex/execute-campaign-g-ac`.
+- Latest commit: `e5a87a8 Release premium website template factory v1.0.0`.
+- Expected release commit exists: yes.
+- `v1.0.0` tag: not present in this clone and not recreated.
+
+Fixes:
+
+- Updated showcase homepage copy to say all 18 templates are complete across Hotel, Dentist, Beauty Salon, Restaurant, Bar, and Shop.
+- Clarified that static typed content is default, Sanity is optional, templates are localization-ready, and live booking/payment/checkout/CRM/email backends are not included by default.
+- Changed stale `templateFamily.status` values from `planned` to `complete` in the beauty salon, dentist, hotel, restaurant, and shop template package index files.
+- Added missing bar, restaurant, and shop template packages to `apps/showcase/next.config.mjs` `transpilePackages`.
+- Added `.prettierrc.json` `endOfLine: auto` so format checks do not report the whole Windows checkout as unformatted.
+- Added `docs/qa/repo-reconciliation-report.md`.
+
+Browser preview:
+
+- Target: `http://localhost:3001`.
+- Browser: system Chrome.
+- Routes checked: showcase homepage, `hotel-01-luxury`, `dentist-01-clinical`, `beauty-02-spa`, `restaurant-01-fine-dining`, `bar-01-cocktail`, `shop-01-fashion`, `beauty-03-aesthetic-clinic`.
+- Viewports checked: 375px, 768px, 1024px, 1440px.
+- Route/viewport checks: 32.
+- Result: pass with no console errors, hydration errors, broken routes, or horizontal overflow.
+- Category filters: pass; each category shows 3 template cards and All shows 18 complete cards.
+- Mobile navigation: pass on the 7 representative template routes.
+
+Verification:
+
+- `pnpm install --frozen-lockfile`: pass.
+- `pnpm run --if-present format`: pass.
+- `pnpm run format:check`: pass.
+- `pnpm lint`: pass.
+- `pnpm typecheck`: pass.
+- `pnpm test`: pass, 5 files / 30 tests.
+- `pnpm build`: pass, 184 static pages generated.
+- Optional root scripts `e2e`, `i18n:check`, `test:visual`, `audit:templates`, and `check`: pass/no configured root work.
+
+Status: Pass. Repository reconciliation is complete and language-pack planning can proceed.
+
 ## Phase Batch 6 Implementation
 
 Date: 2026-07-01

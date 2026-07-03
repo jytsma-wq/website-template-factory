@@ -97,7 +97,7 @@ export default function HomePage() {
               </p>
               <dl className="mt-5 grid grid-cols-2 gap-px overflow-hidden border border-slate-700 bg-slate-700 text-sm">
                 <div className="bg-slate-900 p-4">
-                  <dt className="text-slate-400">Planned templates</dt>
+                  <dt className="text-slate-400">Total templates</dt>
                   <dd className="mt-1 text-3xl font-bold">{plannedTemplateCount}</dd>
                 </div>
                 <div className="bg-slate-900 p-4">
@@ -109,13 +109,13 @@ export default function HomePage() {
                   <dd className="mt-1 text-3xl font-bold">{completedTemplateCount}</dd>
                 </div>
                 <div className="bg-slate-900 p-4">
-                  <dt className="text-slate-400">Preview routes</dt>
+                  <dt className="text-slate-400">Template previews</dt>
                   <dd className="mt-1 text-3xl font-bold">{plannedTemplateCount}</dd>
                 </div>
               </dl>
               <p className="mt-4 text-sm leading-6 text-slate-400">
-                Completed previews are live for the restaurant pilot, Batch 1, Batch 2 and Batch 3.
-                Remaining preview routes show clear placeholders until their templates are built.
+                All 18 templates are complete across Hotel, Dentist, Beauty Salon, Restaurant, Bar,
+                and Shop. Static typed content is the default source; Sanity is optional.
               </p>
             </div>
           </Container>
@@ -132,9 +132,9 @@ export default function HomePage() {
                   Six industries, three directions each
                 </h2>
                 <p className="mt-3 max-w-2xl text-slate-600">
-                  Filter the full matrix by category. Completed cards open a real preview;
-                  not-started cards open a placeholder route that states what still needs to be
-                  built.
+                  Filter the full matrix by category. Every card opens a completed preview backed by
+                  typed static content, localization-ready structure, and honest demo flows without
+                  live booking, payment, checkout, CRM, or email delivery backends.
                 </p>
               </div>
               <div className="border border-slate-200 bg-white px-4 py-3 text-sm text-slate-600">
@@ -216,8 +216,9 @@ export default function HomePage() {
                   <FAQAccordion
                     items={[
                       {
-                        question: "Do placeholder routes 404?",
-                        answer: "No. Not-started templates route to a clear placeholder page."
+                        question: "Is Sanity required?",
+                        answer:
+                          "No. Static typed content is the default source; Sanity remains an optional adapter."
                       },
                       {
                         question: "Are tokens complete?",
