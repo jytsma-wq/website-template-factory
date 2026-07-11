@@ -431,6 +431,10 @@ describe("batch one content", () => {
     ).toThrow("Unknown demo page: missing");
   });
 
+  it("normalizes slash boundaries when joining template paths", () => {
+    expect(createTemplatePath("/demo/", "/details")).toBe("/demo/details");
+  });
+
   it("contains required page slugs and locale-ready form content", () => {
     expect(hotelLuxuryPageSlugs).toContain("rooms/signature-suite");
     expect(beautySpaPageSlugs).toContain("treatments/mineral-reset");

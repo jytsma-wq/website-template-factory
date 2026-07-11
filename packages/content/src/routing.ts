@@ -33,7 +33,18 @@ type ResolveTemplatePageOptions<TSlug extends string, TPage extends RoutableTemp
 };
 
 export function createTemplatePath(basePath: string, slug = "") {
-  return slug ? `${basePath}/${slug}` : basePath;
+  const normalizedBasePath = basePath.replace(/\/+$/, "");
+  const normalizedSlug = slug.replace(/^\/+/, "");
+
+  if (!normalizedSlug) {
+    return normalizedBasePath || (basePath.startsWith("/") ? "/" : "");
+  }
+
+  if (!normalizedBasePath) {
+    return basePath.startsWith("/") ? `/${normalizedSlug}` : normalizedSlug;
+  }
+
+  return `${normalizedBasePath}/${normalizedSlug}`;
 }
 
 export function createTemplateNavigation<TSlug extends string>(

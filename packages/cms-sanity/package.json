@@ -15,7 +15,7 @@
     "test": "vitest run --passWithNoTests"
   },
   "dependencies": {
-    "@sanity/client": "latest",
+    "@sanity/client": "7.23.0",
     "@website-template-factory/content": "workspace:*"
   }
 }

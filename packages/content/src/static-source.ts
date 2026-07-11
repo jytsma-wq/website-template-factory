@@ -23,6 +23,7 @@ import type {
   TestimonialContent,
   TreatmentContent
 } from "./content-source";
+import { createTemplatePath } from "./routing";
 
 type StaticNavigationItem = {
   label: string;
@@ -68,7 +69,7 @@ function createHref(basePath: string | undefined, slug: string) {
     return slug;
   }
 
-  return slug ? `${basePath}/${slug}` : basePath;
+  return createTemplatePath(basePath, slug);
 }
 
 function createDefaultSiteConfig() {
@@ -135,17 +136,28 @@ function normalizeServices(seed: StaticTemplateSeed | null): readonly ServiceCon
   });
 }
 
-function pageSEO(page: PageContent | undefined, locale: string | undefined): SEOContent | null {
+function pageSEO(
+  page: PageContent | undefined,
+  locale: string | undefined,
+  basePath: string | undefined
+): SEOContent | null {
   if (!page) {
     return null;
   }
 
+  const seo = basePath
+    ? {
+        ...page.seo,
+        canonicalPath: createTemplatePath(basePath, page.slug)
+      }
+    : page.seo;
+
   if (!locale) {
-    return page.seo;
+    return seo;
   }
 
   return {
-    ...page.seo,
+    ...seo,
     locale
   };
 }
@@ -203,7 +215,7 @@ export function createStaticContentSource(templates: readonly StaticTemplateSeed
       }));
     },
     async getSEO(context) {
-      return pageSEO(selectPage(context) ?? undefined, context?.locale);
+      return pageSEO(selectPage(context) ?? undefined, context?.locale, context?.basePath);
     },
     async getPages(context) {
       return selectTemplate(context)?.pages ?? [];

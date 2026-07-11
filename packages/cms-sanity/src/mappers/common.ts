@@ -1,4 +1,5 @@
 import {
+  createTemplatePath,
   getLocalizedSEO,
   getLocalizedSlug,
   getLocalizedValue,
@@ -82,7 +83,7 @@ function createHref(basePath: string | undefined, slug: string) {
     return slug;
   }
 
-  return slug ? `${basePath}/${slug}` : basePath;
+  return createTemplatePath(basePath, slug);
 }
 
 export function mapSanityBusinessInfo(
@@ -150,7 +151,7 @@ export function mapSanityPage(doc: SanityPageDocument, options: SanityMapperOpti
   const slug = localizedSlug(doc.slug, options);
   const title = localizedString(doc.title, options);
   const intro = localizedString(doc.intro, options);
-  const seo =
+  const mappedSEO =
     mapSanitySEO(doc, options) ??
     ({
       title,
@@ -158,6 +159,12 @@ export function mapSanityPage(doc: SanityPageDocument, options: SanityMapperOpti
       canonicalPath: createHref(options.basePath, slug),
       locale: options.locale
     } satisfies SEOContent);
+  const seo = options.basePath
+    ? {
+        ...mappedSEO,
+        canonicalPath: createTemplatePath(options.basePath, slug)
+      }
+    : mappedSEO;
 
   return {
     slug,

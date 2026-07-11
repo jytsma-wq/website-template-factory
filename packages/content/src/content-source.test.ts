@@ -42,6 +42,33 @@ describe("staticContentSource", () => {
     });
   });
 
+  it("normalizes client base paths in static navigation links", async () => {
+    await expect(
+      staticContentSource.getNavigation({
+        templateId: "restaurant-01-fine-dining",
+        basePath: "/client-restaurant/"
+      })
+    ).resolves.toContainEqual({
+      label: "Menu",
+      slug: "menu",
+      href: "/client-restaurant/menu"
+    });
+  });
+
+  it("derives static page canonicals from the client base path", async () => {
+    await expect(
+      staticContentSource.getSEO({
+        templateId: "dentist-02-premium-cosmetic",
+        basePath: "/clients/brightsmile/",
+        slug: "pricing-consultation",
+        locale: "ka"
+      })
+    ).resolves.toMatchObject({
+      canonicalPath: "/clients/brightsmile/pricing-consultation",
+      locale: "ka"
+    });
+  });
+
   it("exposes industry-specific static content through the shared source", async () => {
     await expect(
       staticContentSource.getRooms({ templateId: "hotel-01-luxury" })
