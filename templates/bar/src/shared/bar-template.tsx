@@ -254,6 +254,7 @@ export function BarTemplate({
       <Footer
         brand={content.business.name}
         summary={content.business.description}
+        navigationLabel="Footer navigation"
         links={[
           ...navigation,
           { label: "Contact", href: createPath(basePath, "contact") },

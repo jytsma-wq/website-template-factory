@@ -7,6 +7,7 @@ import {
   formatCurrencyForLocale,
   formatDateForLocale,
   getBaseTranslations,
+  getMissingPhraseKeys,
   getIndustryTranslations,
   getLocaleDirection,
   industryTranslationPacks,
@@ -21,6 +22,26 @@ import {
 
 const initialLocales = ["en", "ka", "ru", "de", "fr", "tr", "ar", "nl", "he", "es"] as const;
 const industries = ["bar", "hotel", "dentist", "beauty", "restaurant", "shop"] as const;
+
+function flattenStrings(value: unknown, prefix = ""): Record<string, string> {
+  if (typeof value === "string") {
+    return { [prefix]: value };
+  }
+
+  if (!value || typeof value !== "object" || Array.isArray(value)) {
+    return {};
+  }
+
+  return Object.fromEntries(
+    Object.entries(value).flatMap(([key, child]) =>
+      Object.entries(flattenStrings(child, prefix ? `${prefix}.${key}` : key))
+    )
+  );
+}
+
+function placeholders(value: string): string[] {
+  return [...value.matchAll(/\{[^}]+\}/g)].map(([token]) => token).sort();
+}
 
 describe("locale registry", () => {
   it.each(initialLocales)("contains %s", (locale) => {
@@ -56,7 +77,29 @@ describe("base and industry language packs", () => {
     expect(baseTranslationPacks[locale]).toBeDefined();
     expect(baseTranslationPacks[locale]?.forms.buttons.requestBooking).toBeTruthy();
     expect(baseTranslationPacks[locale]?.seo.pageNotFoundTitle).toBeTruthy();
-    expect(baseTranslationPacks[locale]?.legal.professionalReviewRequired).toContain("review");
+    expect(baseTranslationPacks[locale]?.legal.professionalReviewRequired).toBeTruthy();
+    expect(getMissingPhraseKeys(locale)).toEqual([]);
+  });
+
+  it.each(initialLocales.filter((locale) => locale !== "en"))(
+    "does not silently reuse English review copy for %s",
+    (locale) => {
+      expect(baseTranslationPacks[locale].legal.professionalReviewRequired).not.toBe(
+        baseTranslationPacks.en.legal.professionalReviewRequired
+      );
+      expect(baseTranslationPacks[locale].seo.pageNotFoundDescription).not.toBe(
+        baseTranslationPacks.en.seo.pageNotFoundDescription
+      );
+    }
+  );
+
+  it.each(initialLocales)("preserves interpolation placeholders for %s", (locale) => {
+    const englishStrings = flattenStrings(baseTranslationPacks.en);
+    const localizedStrings = flattenStrings(baseTranslationPacks[locale]);
+
+    for (const [path, englishValue] of Object.entries(englishStrings)) {
+      expect(placeholders(localizedStrings[path] ?? ""), path).toEqual(placeholders(englishValue));
+    }
   });
 
   it.each(industries)("has industry packs for every initial locale in %s", (industry) => {

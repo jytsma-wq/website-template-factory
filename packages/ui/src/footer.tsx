@@ -7,10 +7,11 @@ type FooterProps = {
   brand: ReactNode;
   summary: string;
   links: readonly NavigationItem[];
+  navigationLabel: string;
   contact?: ReactNode;
 };
 
-export function Footer({ brand, summary, links, contact }: FooterProps) {
+export function Footer({ brand, summary, links, navigationLabel, contact }: FooterProps) {
   return (
     <footer className="border-t border-[var(--wtf-color-border,#dbe3ef)] bg-[var(--wtf-color-background,#111827)] py-10 text-[var(--wtf-color-foreground,#fff)]">
       <Container className="grid gap-8 md:grid-cols-[1fr_1fr_0.8fr]">
@@ -20,7 +21,7 @@ export function Footer({ brand, summary, links, contact }: FooterProps) {
             {summary}
           </p>
         </div>
-        <nav aria-label="Footer navigation" className="grid gap-2 sm:grid-cols-2">
+        <nav aria-label={navigationLabel} className="grid gap-2 sm:grid-cols-2">
           {links.map((link) => (
             <a
               key={link.href}

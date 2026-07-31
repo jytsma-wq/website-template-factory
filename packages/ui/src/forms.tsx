@@ -19,11 +19,11 @@ export type ManagedFormProps = {
   fields: readonly FormFieldConfig[];
   submitLabel: string;
   successMessage: string;
-  emptySelectLabel?: string;
-  validationMessages?: {
-    required?: string;
-    email?: string;
-    numberMin?: string;
+  emptySelectLabel: string;
+  validationMessages: {
+    required: string;
+    email: string;
+    numberMin: string;
   };
   className?: string;
 };
@@ -38,7 +38,7 @@ export function ManagedForm({
   fields,
   submitLabel,
   successMessage,
-  emptySelectLabel = "Select an option",
+  emptySelectLabel,
   validationMessages,
   className
 }: ManagedFormProps) {
@@ -66,15 +66,15 @@ export function ManagedForm({
       const value = values[field.name]?.trim() ?? "";
 
       if (field.required && !value) {
-        nextErrors[field.name] = validationMessages?.required
-          ? formatValidationMessage(validationMessages.required, field.label)
-          : `${field.label} is required.`;
+        nextErrors[field.name] = formatValidationMessage(validationMessages.required, field.label);
       } else if (field.type === "email" && value && !value.includes("@")) {
-        nextErrors[field.name] = validationMessages?.email ?? "Enter a valid email address.";
+        nextErrors[field.name] = validationMessages.email;
       } else if (field.type === "number" && value && Number(value) < 1) {
-        nextErrors[field.name] = validationMessages?.numberMin
-          ? formatValidationMessage(validationMessages.numberMin, field.label, 1)
-          : `${field.label} must be at least 1.`;
+        nextErrors[field.name] = formatValidationMessage(
+          validationMessages.numberMin,
+          field.label,
+          1
+        );
       }
     }
 

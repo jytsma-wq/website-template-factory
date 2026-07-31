@@ -111,6 +111,7 @@ export function ShopSpecialtyTemplate({
       <Footer
         brand={content.business.name}
         summary={content.business.description}
+        navigationLabel="Footer navigation"
         links={appendTemplateNavigationLinks(navigation, [
           { label: "Reviews", href: createShopSpecialtyPath(basePath, "reviews") },
           { label: "Contact", href: createShopSpecialtyPath(basePath, "contact") },

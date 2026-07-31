@@ -1,4 +1,5 @@
 import { baseTranslationPacks } from "./base";
+import { getMissingPhraseKeys } from "./base/copy";
 import { industryTranslationPacks } from "./industries";
 import {
   assertValidSiteLanguageConfig,
@@ -111,6 +112,14 @@ function validateBasePacks(): I18nValidationIssue[] {
   const issues: I18nValidationIssue[] = [];
 
   for (const locale of initialLocaleCodes) {
+    for (const key of getMissingPhraseKeys(locale)) {
+      issues.push({
+        label: `base/${locale}`,
+        path: key,
+        message: "Missing direct locale phrase; English fallback would be used"
+      });
+    }
+
     const pack = baseTranslationPacks[locale];
 
     if (!pack) {

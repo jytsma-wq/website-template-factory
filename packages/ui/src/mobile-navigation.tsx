@@ -43,7 +43,7 @@ export function MobileNavigation({
           id="mobile-navigation"
           className="absolute left-4 right-4 top-full z-[var(--wtf-z-overlay,50)] mt-3 border border-[var(--wtf-color-border,#dbe3ef)] bg-[var(--wtf-color-surface,#fff)] p-4 text-[var(--wtf-color-foreground,#111827)] shadow-[var(--wtf-shadow-elevated,0_24px_70px_rgba(0,0,0,0.18))]"
         >
-          <nav aria-label="Mobile navigation" className="grid gap-2">
+          <nav aria-label={menuLabel} className="grid gap-2">
             {items.map((item) => (
               <a
                 key={item.href}

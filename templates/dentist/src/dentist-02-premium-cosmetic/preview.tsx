@@ -107,6 +107,7 @@ export function DentistCosmeticTemplate({
       <Footer
         brand={content.business.name}
         summary={content.business.description}
+        navigationLabel="Footer navigation"
         links={[
           ...navigation,
           { label: "Contact", href: createDentistCosmeticPath(basePath, "contact") },
