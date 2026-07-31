@@ -233,6 +233,12 @@ export default function HomePage() {
                     description="Shared form validation preview for future booking, appointment, and reservation flows."
                     submitLabel="Request reservation"
                     successMessage="Reservation request received. This is a local demo state."
+                    emptySelectLabel="Select an option"
+                    validationMessages={{
+                      required: "{field} is required.",
+                      email: "Enter a valid email address.",
+                      numberMin: "{field} must be at least {min}."
+                    }}
                     fields={[
                       { name: "name", label: "Name", type: "text", required: true },
                       { name: "email", label: "Email", type: "email", required: true },

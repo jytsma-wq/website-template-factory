@@ -86,6 +86,9 @@ export type CommonTranslations = {
     gallery: string;
     faq: string;
     newsletter: string;
+    primaryNavigation: string;
+    mobileNavigation: string;
+    footerNavigation: string;
     privacyPolicy: string;
     terms: string;
     language: string;
@@ -171,6 +174,7 @@ export type ValidationTranslations = {
   invalidTime: string;
   invalidGuests: string;
   minLength: string;
+  minValue: string;
   maxLength: string;
   selectOption: string;
   consentRequired: string;

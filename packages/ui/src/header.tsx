@@ -38,7 +38,7 @@ export function Header({
         >
           {brand}
         </a>
-        <nav aria-label="Primary navigation" className="hidden items-center gap-5 lg:flex">
+        <nav aria-label={mobileMenuLabel} className="hidden items-center gap-5 lg:flex">
           {items.map((item) => (
             <a
               key={item.href}

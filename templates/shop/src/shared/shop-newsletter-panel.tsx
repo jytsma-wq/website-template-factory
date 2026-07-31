@@ -7,7 +7,7 @@ type NewsletterContent = {
   fields: readonly FormFieldConfig[];
   submitLabel: string;
   successMessage: string;
-  emptySelectLabel?: string;
+  emptySelectLabel: string;
   validation: {
     required: string;
     email: string;
@@ -29,9 +29,9 @@ export function ShopNewsletterPanel({ newsletter, className }: ShopNewsletterPan
         fields={newsletter.fields}
         submitLabel={newsletter.submitLabel}
         successMessage={newsletter.successMessage}
+        emptySelectLabel={newsletter.emptySelectLabel}
         validationMessages={createFormValidation(newsletter.validation)}
         className="border-0 p-0"
-        {...(newsletter.emptySelectLabel ? { emptySelectLabel: newsletter.emptySelectLabel } : {})}
       />
     </div>
   );

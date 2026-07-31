@@ -114,6 +114,7 @@ export function RestaurantFineDiningTemplate({
       <Footer
         brand={content.business.name}
         summary={content.business.description}
+        navigationLabel="Footer navigation"
         links={[
           ...navigation,
           { label: "Contact", href: createRestaurantFineDiningPath(basePath, "contact") }
@@ -511,6 +512,12 @@ function ReservationsPage() {
           fields={content.reservation.fields}
           submitLabel="Request reservation"
           successMessage={content.reservation.successMessage}
+          emptySelectLabel="Select an occasion"
+          validationMessages={{
+            required: "{field} is required.",
+            email: "Enter a valid email address.",
+            numberMin: "{field} must be at least {min}."
+          }}
         />
       </Container>
     </Section>

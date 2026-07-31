@@ -110,6 +110,7 @@ export function BeautyAestheticTemplate({
       <Footer
         brand={content.business.name}
         summary={content.business.description}
+        navigationLabel="Footer navigation"
         links={appendTemplateNavigationLinks(navigation, [
           { label: "Contact", href: createBeautyAestheticPath(basePath, "contact") },
           { label: "FAQ", href: createBeautyAestheticPath(basePath, "faq") }

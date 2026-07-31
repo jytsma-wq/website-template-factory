@@ -109,6 +109,7 @@ export function HotelLuxuryTemplate({
       <Footer
         brand={content.business.name}
         summary={content.business.description}
+        navigationLabel="Footer navigation"
         links={[
           ...navigation,
           { label: "Contact", href: createHotelLuxuryPath(basePath, "contact") },
