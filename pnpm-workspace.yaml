@@ -5,7 +5,8 @@ packages:
 overrides:
   "@typescript-eslint/project-service>@typescript-eslint/tsconfig-utils": 8.62.1
   "@typescript-eslint/project-service>@typescript-eslint/types": 8.62.1
-  next>postcss: 8.5.16
+  next>postcss: 8.5.25
+  next>sharp: 0.35.3
 onlyBuiltDependencies:
   - sharp
 allowBuilds:
