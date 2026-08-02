@@ -24,6 +24,26 @@ export type TemplateNavigationLink = {
   href: string;
 };
 
+function trimLeadingSlashes(value: string) {
+  let start = 0;
+
+  while (start < value.length && value.charCodeAt(start) === 47) {
+    start += 1;
+  }
+
+  return value.slice(start);
+}
+
+function trimTrailingSlashes(value: string) {
+  let end = value.length;
+
+  while (end > 0 && value.charCodeAt(end - 1) === 47) {
+    end -= 1;
+  }
+
+  return value.slice(0, end);
+}
+
 type ResolveTemplatePageOptions<TSlug extends string, TPage extends RoutableTemplatePage<TSlug>> = {
   pages: readonly TPage[];
   slug: TSlug;
@@ -33,8 +53,8 @@ type ResolveTemplatePageOptions<TSlug extends string, TPage extends RoutableTemp
 };
 
 export function createTemplatePath(basePath: string, slug = "") {
-  const normalizedBasePath = basePath.replace(/\/+$/, "");
-  const normalizedSlug = slug.replace(/^\/+/, "");
+  const normalizedBasePath = trimTrailingSlashes(basePath);
+  const normalizedSlug = trimLeadingSlashes(slug);
 
   if (!normalizedSlug) {
     return normalizedBasePath || (basePath.startsWith("/") ? "/" : "");

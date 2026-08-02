@@ -433,6 +433,9 @@ describe("batch one content", () => {
 
   it("normalizes slash boundaries when joining template paths", () => {
     expect(createTemplatePath("/demo/", "/details")).toBe("/demo/details");
+    expect(createTemplatePath(`/demo${"/".repeat(10_000)}`, `${"/".repeat(10_000)}details`)).toBe(
+      "/demo/details"
+    );
   });
 
   it("contains required page slugs and locale-ready form content", () => {
